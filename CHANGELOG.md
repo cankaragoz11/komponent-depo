@@ -4,6 +4,8 @@ All notable changes to Komponent Depo. Dates are YYYY-MM-DD.
 
 ## [Unreleased]
 
+## [2.4.0] - 2026-12-27
+
 ### Added
 - **Resistor calculator.** *Calculate* works out the resistor for an LED (supply voltage, LED colour, current, how many in a row) and shows its colour bands, or finds two resistors that lower a voltage, for example 5 V to 3.3 V for an ESP32 pin. It looks in your own stock first and tells you which drawer they are in. A warning appears when the resistor would get too hot.
 
@@ -62,7 +64,8 @@ All notable changes to Komponent Depo. Dates are YYYY-MM-DD.
 
 First public version: parts with photos found by name, photo editor, shopping list, stock history, three languages.
 
-[Unreleased]: https://github.com/cankaragoz11/komponent-depo/compare/v2.3.0...HEAD
+[Unreleased]: https://github.com/cankaragoz11/komponent-depo/compare/v2.4.0...HEAD
+[2.4.0]: https://github.com/cankaragoz11/komponent-depo/compare/v2.3.0...v2.4.0
 [2.3.0]: https://github.com/cankaragoz11/komponent-depo/compare/v2.2.0...v2.3.0
 [2.2.0]: https://github.com/cankaragoz11/komponent-depo/compare/v2.1.0...v2.2.0
 [2.1.0]: https://github.com/cankaragoz11/komponent-depo/compare/v2.0.0...v2.1.0

@@ -4,6 +4,12 @@ All notable changes to Komponent Depo. Dates are YYYY-MM-DD.
 
 ## [Unreleased]
 
+### Added
+- **Order file.** The shopping list downloads as a CSV with shop part number, name, quantity and package, for the parts list upload of shops like LCSC, DigiKey or Mouser. It says how many parts have no shop part number. When the parts arrive, *Import an order* reads the same file and adds them to stock.
+
+### Fixed
+- A part that was low and also short for a project appeared twice in the shopping list and was counted twice in the estimated total. It is now one line with the larger amount.
+
 ## [2.4.0] - 2026-12-27
 
 ### Added

@@ -732,6 +732,7 @@ button,a,.chip,.tab,.seg button{-webkit-touch-callout:none}
 <div id="printArea" aria-hidden="true"></div>
 <input type="file" id="imp" accept=".json,application/json" hidden onchange="importData(this)">
 <input type="file" id="ordF" accept=".csv,.tsv,.txt,.xls,.xlsx,text/csv" hidden onchange="orderFile(this)">
+<input type="file" id="bomF" accept=".csv,.tsv,.txt,text/csv,text/plain" hidden onchange="bomFile(this)">
 <input type="file" id="imgFile" accept="image/*" hidden onchange="readImg(this.files[0]);this.value=''">
 <script>
 /* ===================== Diller ===================== */
@@ -763,6 +764,7 @@ link:'Link (shop or datasheet)',descL:'Notes',descPh:'Specs, where you bought it
 cancel:'Cancel',save:'Save',add:'Add part',nameReq:'Give the part a name',saved:'Saved',added:'{n} added',auto:'auto',
 exists:'“{n}” is already in your vault ({q} pcs).',openIt:'Open it',duplicated:'Duplicate created',copySuffix:' (copy)',
 orderOut:'Order file (CSV)',orderOutD:'For the parts list upload of shops like LCSC, DigiKey or Mouser. When the parts arrive, “Import an order” reads the same file.',orderOutOk:'Order file downloaded',orderOutNo:'Downloaded. {n} parts have no shop part number, look those up by name.',orderOutNo_1:'Downloaded. 1 part has no shop part number, look it up by name.',
+bomT:'Paste a parts list',bomIn:'From a project page, a chat or a KiCad, EasyEDA or JLCPCB parts file. Each line is matched with your stock, and you check it before anything changes.',bomPaste:'One part per line',bomPh:'1x Arduino Nano\n3 x 10k resistor\nHC-SR04 ultrasonic sensor\nServo motor: 2',bomFileL:'Choose a file (CSV)',bomNone:'No parts found. Write one part per line, for example “3x 10k resistor”.',bomSum:'{a} found in your vault, {b} not. The missing ones are added to your vault with 0 in stock, so they show up in the shopping list.',bomMiss:'Not in your vault',bomPick:'Matches',bomBack:'Edit the list',bomGo:'Add {n} parts to the project',bomGo_1:'Add 1 part to the project',bomDone:'{n} parts in the project',bomDone_1:'1 part in the project',
 orderT:'Import an order',orderIn:'Export your order as CSV from the shop (LCSC, DigiKey, Mouser and others), or copy the rows from Excel and paste them here. Quantities are added to your stock.',orderFile:'Choose a CSV file',orderPaste:'Or paste the rows, column names included',orderRead:'Read the rows',orderNone:'No parts found. The rows need a column with part numbers and one with quantities.',orderXls:'This is an Excel file. Save it as CSV, or copy the cells and paste them here.',orderCols:'Columns',orderSkip:'(none)',orderCur:'Prices are in',orderRate:'1 {a} in {b}',orderNoRate:'Without a rate, prices are left out.',orderNew:'New part',orderPick:'Add to',orderAll:'{n} rows, {a} new, {b} already in your vault',orderGo:'Add {n} parts to stock',orderGo_1:'Add 1 part to stock',orderDone:'{n} parts added to stock',orderDone_1:'1 part added to stock',orderBack:'Other file',skuL:'Shop part no.',skuPh:'e.g. C25804','r_name':'Part number','r_qty':'Quantity','r_price':'Unit price','r_desc':'Description','r_sku':'Shop part no.','r_pkg':'Package',
 scan:'Scan',scanT:'Scan a code',scanHint:'Point the camera at a label printed here, or at the square code on an LCSC, DigiKey or Mouser bag.',scanNo:'This browser can’t read codes with the camera. Your phone’s own camera app opens the labels you print here; the text of a bag code can go in the box below.',scanCam:'The camera didn’t open. Check that this page may use it.',scanBox:'Or enter the code or part number',scanGo:'Find',scanUnknown:'No part matches “{q}”.',scanHave:'In stock',scanAdd:'Add to stock',scanQty:'Pieces to add',scanNext:'Scan another',
 locs:'Locations',locsHint:'Write “ / ” between levels to nest them: Cabinet A / Drawer 3.',locNone:'No location',locKinds:'{n} types, {m} pcs',locKinds_1:'1 type, {m} pcs',locLabels:'Labels for all',locRename:'Rename',locNew:'New name for “{n}”. Parts inside move along.',locMoved:'“{n}” renamed',locClear:'Show all locations',locEmpty:'No locations yet. Give a part a location and it appears here.',locLabelsHint:'{n} location labels for A4 sheets (3 × 7, 63.5 × 38.1 mm). Scanning one shows what is inside.',locLabelsHint_1:'1 location label for A4 sheets (3 × 7, 63.5 × 38.1 mm). Scanning it shows what is inside.',
@@ -814,6 +816,7 @@ link:'Bağlantı (satıcı veya datasheet)',descL:'Notlar',descPh:'Teknik özell
 cancel:'Vazgeç',save:'Kaydet',add:'Parçayı ekle',nameReq:'Parçaya bir ad ver',saved:'Kaydedildi',added:'{n} eklendi',auto:'otomatik',
 exists:'“{n}” zaten depoda ({q} adet).',openIt:'Onu aç',duplicated:'Kopya oluşturuldu',copySuffix:' (kopya)',
 orderOut:'Sipariş dosyası (CSV)',orderOutD:'LCSC, DigiKey ve Mouser gibi mağazaların parça listesi yükleme sayfası için. Parçalar gelince aynı dosyayı “Siparişten parça ekle” ile okut.',orderOutOk:'Sipariş dosyası indirildi',orderOutNo:'İndirildi. {n} parçanın mağaza kodu yok, onları mağazada adıyla ara.',orderOutNo_1:'İndirildi. 1 parçanın mağaza kodu yok, onu mağazada adıyla ara.',
+bomT:'Parça listesi yapıştır',bomIn:'Bir proje sayfasından, sohbetten ya da KiCad, EasyEDA veya JLCPCB parça dosyasından. Her satır stoğunla eşleştirilir; bir şey değişmeden önce sen kontrol edersin.',bomPaste:'Her satıra bir parça',bomPh:'1x Arduino Nano\n3 adet 10k direnç\nHC-SR04 mesafe sensörü\nServo motor: 2',bomFileL:'Dosya seç (CSV)',bomNone:'Parça bulunamadı. Her satıra bir parça yaz, örneğin “3 adet 10k direnç”.',bomSum:'{a} tanesi depoda bulundu, {b} tanesi yok. Olmayanlar depoya 0 adet olarak eklenir, böylece alınacaklar listesinde görünür.',bomMiss:'Depoda yok',bomPick:'Eşleşen parça',bomBack:'Listeyi düzenle',bomGo:'{n} parçayı projeye ekle',bomGo_1:'1 parçayı projeye ekle',bomDone:'Projede {n} parça',bomDone_1:'Projede 1 parça',
 orderT:'Siparişten parça ekle',orderIn:'Mağazadan siparişini CSV olarak indir (LCSC, DigiKey, Mouser ve diğerleri) ya da Excel’den satırları kopyalayıp buraya yapıştır. Adetler stoğuna eklenir.',orderFile:'CSV dosyası seç',orderPaste:'Ya da satırları sütun adlarıyla birlikte yapıştır',orderRead:'Satırları oku',orderNone:'Parça bulunamadı. Satırlarda parça numarası ve adet sütunu olmalı.',orderXls:'Bu bir Excel dosyası. CSV olarak kaydet ya da hücreleri kopyalayıp buraya yapıştır.',orderCols:'Sütunlar',orderSkip:'(yok)',orderCur:'Fiyatların para birimi',orderRate:'1 {a} kaç {b}',orderNoRate:'Kur yazmazsan fiyatlar alınmaz.',orderNew:'Yeni parça',orderPick:'Nereye eklensin',orderAll:'{n} satır, {a} yeni, {b} zaten depoda',orderGo:'{n} parçayı stoğa ekle',orderGo_1:'1 parçayı stoğa ekle',orderDone:'{n} parça stoğa eklendi',orderDone_1:'1 parça stoğa eklendi',orderBack:'Başka dosya',skuL:'Mağaza parça no',skuPh:'ör. C25804','r_name':'Parça numarası','r_qty':'Adet','r_price':'Birim fiyat','r_desc':'Açıklama','r_sku':'Mağaza parça no','r_pkg':'Kılıf',
 scan:'Okut',scanT:'Kod okut',scanHint:'Kamerayı buradan yazdırdığın bir etikete ya da LCSC, DigiKey veya Mouser torbasındaki kare koda tut.',scanNo:'Bu tarayıcı kamerayla kod okuyamıyor. Buradan yazdırdığın etiketleri telefonunun kendi kamera uygulaması açar; torba kodunun metnini aşağıdaki kutuya yazabilirsin.',scanCam:'Kamera açılmadı. Bu sayfanın kamera iznini kontrol et.',scanBox:'Ya da kodu veya parça numarasını yaz',scanGo:'Bul',scanUnknown:'“{q}” ile eşleşen parça yok.',scanHave:'Stokta',scanAdd:'Stoğa ekle',scanQty:'Eklenecek adet',scanNext:'Başka kod okut',
 locs:'Konumlar',locsHint:'İç içe koymak için araya “ / ” yaz: Dolap A / Çekmece 3.',locNone:'Konumu yok',locKinds:'{n} çeşit, {m} adet',locKinds_1:'1 çeşit, {m} adet',locLabels:'Hepsine etiket',locRename:'Yeniden adlandır',locNew:'“{n}” için yeni ad. İçindeki parçalar da taşınır.',locMoved:'“{n}” yeniden adlandırıldı',locClear:'Tüm konumları göster',locEmpty:'Henüz konum yok. Bir parçaya konum yazınca burada görünür.',locLabelsHint:'A4 etiket sayfası için {n} konum etiketi (3 × 7, 63,5 × 38,1 mm). Okutunca içindekiler açılır.',locLabelsHint_1:'A4 etiket sayfası için 1 konum etiketi (3 × 7, 63,5 × 38,1 mm). Okutunca içindekiler açılır.',
@@ -865,6 +868,7 @@ link:'Link (Shop oder Datenblatt)',descL:'Notizen',descPh:'Technische Daten, Bez
 cancel:'Abbrechen',save:'Speichern',add:'Teil hinzufügen',nameReq:'Gib dem Teil einen Namen',saved:'Gespeichert',added:'{n} hinzugefügt',auto:'auto',
 exists:'„{n}“ ist schon im Lager ({q} Stk.).',openIt:'Öffnen',duplicated:'Duplikat erstellt',copySuffix:' (Kopie)',
 orderOut:'Bestelldatei (CSV)',orderOutD:'Für den Stücklisten-Upload von Shops wie LCSC, DigiKey oder Mouser. Wenn die Teile da sind, liest „Bestellung importieren“ dieselbe Datei.',orderOutOk:'Bestelldatei heruntergeladen',orderOutNo:'Heruntergeladen. {n} Teile haben keine Shop-Nummer, suche sie im Shop nach Namen.',orderOutNo_1:'Heruntergeladen. 1 Teil hat keine Shop-Nummer, suche es im Shop nach Namen.',
+bomT:'Teileliste einfügen',bomIn:'Von einer Projektseite, aus einem Chat oder aus einer KiCad-, EasyEDA- oder JLCPCB-Teiledatei. Jede Zeile wird mit deinem Bestand abgeglichen, und du prüfst sie, bevor sich etwas ändert.',bomPaste:'Ein Teil pro Zeile',bomPh:'1x Arduino Nano\n3 Stück 10k Widerstand\nHC-SR04 Ultraschallsensor\nServomotor: 2',bomFileL:'Datei wählen (CSV)',bomNone:'Keine Teile gefunden. Schreib ein Teil pro Zeile, zum Beispiel „3x 10k Widerstand“.',bomSum:'{a} im Lager gefunden, {b} nicht. Fehlende Teile kommen mit Bestand 0 ins Lager und stehen damit auf der Einkaufsliste.',bomMiss:'Nicht im Lager',bomPick:'Passt zu',bomBack:'Liste bearbeiten',bomGo:'{n} Teile ins Projekt',bomGo_1:'1 Teil ins Projekt',bomDone:'{n} Teile im Projekt',bomDone_1:'1 Teil im Projekt',
 orderT:'Bestellung importieren',orderIn:'Exportiere deine Bestellung im Shop als CSV (LCSC, DigiKey, Mouser und andere) oder kopiere die Zeilen aus Excel und füge sie hier ein. Die Mengen kommen zu deinem Bestand dazu.',orderFile:'CSV-Datei wählen',orderPaste:'Oder die Zeilen samt Spaltennamen einfügen',orderRead:'Zeilen lesen',orderNone:'Keine Teile gefunden. Die Zeilen brauchen eine Spalte mit Teilenummern und eine mit Mengen.',orderXls:'Das ist eine Excel-Datei. Speichere sie als CSV oder kopiere die Zellen und füge sie hier ein.',orderCols:'Spalten',orderSkip:'(keine)',orderCur:'Preise sind in',orderRate:'1 {a} in {b}',orderNoRate:'Ohne Kurs werden die Preise weggelassen.',orderNew:'Neues Teil',orderPick:'Hinzufügen zu',orderAll:'{n} Zeilen, {a} neu, {b} schon im Lager',orderGo:'{n} Teile einbuchen',orderGo_1:'1 Teil einbuchen',orderDone:'{n} Teile eingebucht',orderDone_1:'1 Teil eingebucht',orderBack:'Andere Datei',skuL:'Shop-Teilenr.',skuPh:'z. B. C25804','r_name':'Teilenummer','r_qty':'Menge','r_price':'Stückpreis','r_desc':'Beschreibung','r_sku':'Shop-Teilenr.','r_pkg':'Gehäuse',
 scan:'Scannen',scanT:'Code scannen',scanHint:'Halte die Kamera auf ein hier gedrucktes Etikett oder auf den quadratischen Code einer Tüte von LCSC, DigiKey oder Mouser.',scanNo:'Dieser Browser kann keine Codes mit der Kamera lesen. Hier gedruckte Etiketten öffnet die Kamera-App deines Handys; den Text eines Tütencodes kannst du unten eingeben.',scanCam:'Die Kamera ließ sich nicht öffnen. Prüfe, ob diese Seite sie benutzen darf.',scanBox:'Oder Code oder Teilenummer eingeben',scanGo:'Suchen',scanUnknown:'Kein Teil passt zu „{q}“.',scanHave:'Im Bestand',scanAdd:'Einbuchen',scanQty:'Menge zum Einbuchen',scanNext:'Weiteren Code scannen',
 locs:'Lagerorte',locsHint:'Mit „ / “ verschachtelst du Orte: Schrank A / Schublade 3.',locNone:'Ohne Lagerort',locKinds:'{n} Arten, {m} Stück',locKinds_1:'1 Art, {m} Stück',locLabels:'Etiketten für alle',locRename:'Umbenennen',locNew:'Neuer Name für „{n}“. Die Teile darin ziehen mit um.',locMoved:'„{n}“ umbenannt',locClear:'Alle Lagerorte zeigen',locEmpty:'Noch keine Lagerorte. Gib einem Teil einen Lagerort, dann erscheint er hier.',locLabelsHint:'{n} Lagerort-Etiketten für A4-Bögen (3 × 7, 63,5 × 38,1 mm). Beim Scannen siehst du den Inhalt.',locLabelsHint_1:'1 Lagerort-Etikett für A4-Bögen (3 × 7, 63,5 × 38,1 mm). Beim Scannen siehst du den Inhalt.',
@@ -1615,13 +1619,16 @@ function openOrder(err){
    <div class="f"><label for="oTxt">${t('orderPaste')}</label><textarea id="oTxt" rows="7" class="mono" spellcheck="false" placeholder="Manufacturer Part Number&#9;Quantity&#9;Unit Price"></textarea></div>`,
    foot:`<span class="sp"></span><button class="btn" onclick="closeSheet()">${t('cancel')}</button><button class="btn pri" onclick="loadOrder($('oTxt').value)">${t('orderRead')}</button>`});
 }
+/* The text of a chosen file, or null for a real Excel file. */
+async function fileText(f){
+  const b=new Uint8Array(await f.arrayBuffer());
+  if((b[0]===0x50&&b[1]===0x4B)||(b[0]===0xD0&&b[1]===0xCF))return null;
+  if(b[0]===0xFF&&b[1]===0xFE)return new TextDecoder('utf-16le').decode(b);
+  try{return new TextDecoder('utf-8',{fatal:true}).decode(b)}catch(e){return new TextDecoder('windows-1254').decode(b)}
+}
 async function orderFile(inp){
   const f=inp.files[0];inp.value='';if(!f)return;
-  const b=new Uint8Array(await f.arrayBuffer());let s;
-  if((b[0]===0x50&&b[1]===0x4B)||(b[0]===0xD0&&b[1]===0xCF))return openOrder(t('orderXls'));
-  if(b[0]===0xFF&&b[1]===0xFE)s=new TextDecoder('utf-16le').decode(b);
-  else try{s=new TextDecoder('utf-8',{fatal:true}).decode(b)}catch(e){s=new TextDecoder('windows-1254').decode(b)}
-  loadOrder(s);
+  const s=await fileText(f);s===null?openOrder(t('orderXls')):loadOrder(s);
 }
 function loadOrder(text){
   const r=readOrder(text||'');if(!r){const e=$('oErr');if(e)e.innerHTML=ic('alert')+esc(t('orderNone'));else openOrder(t('orderNone'));return}
@@ -2114,6 +2121,7 @@ function openProject(id,focusName){
    <div class="sec">${ic('layers')}${t('projParts')}</div>
    <div class="bom" id="bom">${bomHTML(p)}</div>
    <div class="bom-add">${ic('plus')}<input id="p_add" placeholder="${t('addPartPh')}" autocomplete="off" role="combobox" aria-controls="picker" aria-expanded="false" oninput="pickRender()" onfocus="pickRender()" onkeydown="pickKey(event)" onblur="setTimeout(pickHide,160)"><div class="picker" id="picker" role="listbox" hidden></div></div>
+   <button class="btn sm" id="bomBtn" style="margin-top:10px" onclick="openBom(${id})">${ic('list')}${t('bomT')}</button>
    <div class="f" style="margin-top:18px"><label for="p_note">${t('projNote')}</label><textarea id="p_note" placeholder="${t('projNotePh')}" oninput="projField('note',this.value)">${esc(p.note)}</textarea></div>`,
    foot:`<button class="btn ghost danger" onclick="delProject(${id})">${ic('trash')}<span class="bl">${t('delProj')}</span></button><span class="sp"></span><button class="btn" onclick="copyMissing(${id})" title="${t('copyMissing')}">${ic('copy')}<span class="bl">${t('copyMissing')}</span></button><button class="btn pri" id="buildBtn" onclick="buildProject(${id})"${I.can?'':' disabled'}>${ic('bolt')}${t('build')}</button>`});
   if(focusName)setTimeout(()=>{const n=$('p_name');if(n){n.focus();n.select()}},90);
@@ -2161,6 +2169,110 @@ function delProject(id){
   const k=projects.findIndex(x=>x.id===id);if(k<0)return;const p=projects[k];
   projects.splice(k,1);saveProj();closeSheet();renderProjects();stats();
   toast(t('projDeleted',{n:p.name}),t('undo'),()=>{projects.splice(Math.min(k,projects.length),0,p);saveProj();renderProjects();stats();toast(t('restored'))});
+}
+
+/* ===================== Projeye liste yapıştırma =====================
+   Lists as people write them ("3x 10k resistor", "- Servo: 2 adet") and as KiCad, EasyEDA and JLCPCB export them. */
+const UNIT='(?:[kmgµunp]?(?:Ω|ohm|v|a|w|f|h|hz|ah|b)|[kmr]|volt|amp|watt|mm|cm|inch|inç|"|pin|bit|bits|way|segment|seg|digit|channel|kanal|kanallı|haneli|li|lı|lu|lü|yollu|fach|polig|stellig)(?![a-zçğıöşü])';
+const PCS='(?:x|×|\\*|adet|tane|pcs?|pieces?|ea|stück|stk|st)';
+const Q_LEAD=new RegExp(`^(\\d{1,5})\\s*${PCS}\\.?(?=[\\s:])[\\s:]*`,'i'),Q_XLEAD=/^[x×]\s*(\d{1,5})\s+/i;
+const Q_TAIL=new RegExp(`(?:[\\s:,;(\\[–—-]+)(\\d{1,5})\\s*${PCS}\\.?[)\\]]?$`,'i'),Q_XTAIL=/[\s:,;(\[–—-]*(?:^|[\s(\[])[x×*]\s*(\d{1,5})[)\]]?$/i,Q_END=/\s*(?:[:=\t]|\s[–—-])\s*(\d{1,4})$|\s*\((\d{1,4})\)$/;
+const Q_BARE=new RegExp(`^(\\d{1,2})\\s+(?!${UNIT})(?=\\S)`,'i');
+function bomLine(s){
+  s=s.replace(/^[\s>]*(?:[-*•·‣▪–—]|\[[ x]?\]|☐|☑|✅)+\s*/i,'').replace(/^\d{1,2}[.)]\s+/,'').replace(/^\[[ x]?\]\s*/i,'').replace(/\s+/g,' ').replace(/[.,;]$/,'').trim();
+  if(!s||/^[^\d]*:$/.test(s)||/^https?:\S+$/i.test(s))return null;
+  let q=0;
+  for(const re of[Q_LEAD,Q_XLEAD,Q_TAIL,Q_XTAIL,Q_END,Q_BARE]){const m=s.match(re),n=m&&+(m[1]||m[2]);if(n>0&&s.length>m[0].length){q=n;s=s.replace(re,'').trim();break}}
+  s=s.replace(/^[:–—-]\s*|\s*[:–—-]$/g,'').trim();
+  return /[a-zçğıöşüäß\d]/i.test(s)&&!/^\d+$/.test(s)?{name:s.slice(0,120),qty:q||1}:null;
+}
+const REFCAT={R:'res',RN:'res',RV:'res',C:'cap',CP:'cap',Q:'tr',U:'ic',IC:'ic',LED:'led',M:'mot',BT:'pwr',J:'cab',P:'cab'};
+function bomTable(text){
+  let best=null;
+  for(const sep of[',',';','\t']){const rows=csvRows(text,sep);
+    rows.slice(0,10).forEach((h,k)=>{
+      const at=re=>h.findIndex(x=>re.test(x)),c=orderCols(h),val=at(/^(value|comment|wert|değer)$/i);
+      const col={name:val>=0?val:c.name,mpn:val>=0?c.name:-1,sku:c.sku,qty:c.qty>=0?c.qty:at(/^(qty|quantity|adet|menge)/i),ref:at(/^(ref(erence|s|des)?|designator|bezeichner)/i),pkg:c.pkg,dnp:at(/^(dnp|dnf|do not (populate|place))$/i)};
+      if(col.name>=0&&(col.qty>=0||col.ref>=0)&&h.filter(Boolean).length>1&&(!best||h.length>best.n))best={n:h.length,rows:rows.slice(k+1),col,sep}})}
+  if(!best)return null;
+  const{rows,col,sep}=best,get=(r,k)=>col[k]>=0?r[col[k]]||'':'';
+  return rows.map(r=>{
+    const refs=get(r,'ref').split(/[\s,;]+/).filter(Boolean),name=get(r,'name')||get(r,'mpn')||get(r,'sku');
+    const q=col.qty>=0?Math.round(readNum(get(r,'qty'),true,sep)):refs.length,cat=REFCAT[(refs[0]||'').replace(/[\d?].*$/,'').toUpperCase()]||'';
+    if(!name||!(q>0)||q>99999||/^(1|x|yes|true|dnp|dnf)$/i.test(get(r,'dnp')))return null;
+    return{name:name.slice(0,120),qty:q,cat,alt:get(r,'mpn').slice(0,120),sku:get(r,'sku').slice(0,60),pkg:get(r,'pkg').replace(/^.*:/,'').slice(0,60)};
+  }).filter(Boolean);
+}
+const FILLER=new Set('a an the of for with and or ve ile veya icin und mit oder fur optional opsiyonel adet board module modul modulu sensor sensoru resistor direnc widerstand capacitor kapasitor kondansator kondensator devkit kit rev r1 r2 r3 r4 v1 v2 v3 v4'.split(' '));
+const isUnit=w=>new RegExp(`^\\d+(${UNIT})?$`,'i').test(w);
+/* The part in the vault a line means. A value has to be equal: a 1k resistor never stands in for a 10k one. */
+function bomMatch(l){
+  const exact=findPart(l.sku,l.alt)||findPart('',l.name);if(exact)return exact;
+  const cat=l.cat||guess(l.name),v=(cat==='res'||cat==='cap')&&(readValue(l.name,cat)||(cat==='cap'&&readValue(l.name+'F',cat))||(cat==='res'&&/^\d+([.,]\d+)?$/.test(l.name)&&{v:nf(l.name)}));
+  if(v)return items.filter(i=>i.cat===cat&&Math.abs((readValue(i.name,cat)?.v||0)/v.v-1)<1e-3).sort((a,b)=>b.qty-a.qty)[0]||null;
+  const stem=w=>w.length>3&&/[^s]s$/.test(w)?w.slice(0,-1):w,words=s=>[...new Set(wordsOf(s).map(stem))],q=words(l.name),code=q.filter(w=>/\d/.test(w)&&/[a-z]/.test(w)&&!isUnit(w));
+  let best=null,top=0;
+  for(const i of items){
+    const w=words(i.name),f=flat(i.name);if(!code.every(c=>f.includes(c))||l.cat&&i.cat!==l.cat&&i.cat!=='oth')continue;
+    const main=q.filter(x=>!FILLER.has(x)&&(code.length?!isUnit(x):1)),own=w.filter(x=>!FILLER.has(x)),both=own.filter(x=>q.includes(x)).length;
+    if(!both&&!code.length)continue;
+    const all=main.length&&main.every(x=>w.includes(x)||f.includes(x)&&x.length>3),known=own.length&&both===own.length&&(code.length||own.length>1||main.length<=2);
+    if(!(all||known||code.length&&code.some(c=>c.length>3)))continue;
+    const s=(all?4:0)+(known?3:0)+both/Math.max(1,own.length)+(i.qty>=l.qty?.4:i.qty>0?.2:0);if(s>top){top=s;best=i}
+  }
+  return best;
+}
+function readBom(text){
+  text=String(text||'').replace(/^\uFEFF/,'').replace(/^sep=.\r?\n/i,'');
+  const raw=bomTable(text)||text.split(/\r?\n/).map(bomLine).filter(Boolean),out=[];
+  for(const l of raw.slice(0,500)){
+    const it=bomMatch(l),was=out.find(x=>it?x.to===it.id:!x.to&&flat(x.name)===flat(l.name)&&x.cat0===(l.cat||''));
+    if(was)was.qty+=l.qty;else out.push({on:true,to:it?it.id:0,name:l.name,qty:l.qty,sku:l.sku||'',pkg:l.pkg||'',cat0:l.cat||'',cat:l.cat||guess(l.name)||'oth'});
+  }
+  return out;
+}
+let BM=null;
+function openBom(id,err,text=''){
+  BM=null;
+  showSheet({kind:'bom',id,wide:true,title:`${ic('list')}<span>${t('bomT')}</span>`,
+   body:`<p class="muted">${t('bomIn')}</p><div class="hint" id="bErr" role="alert">${err?ic('alert')+esc(err):''}</div>
+   <div class="f" style="margin-top:14px"><label for="bTxt">${t('bomPaste')}</label><textarea id="bTxt" rows="9" class="mono" spellcheck="false" placeholder="${esc(t('bomPh'))}">${esc(text)}</textarea></div>
+   <button class="btn" onclick="$('bomF').click()">${ic('file')}${t('bomFileL')}</button>`,
+   foot:`<span class="sp"></span><button class="btn" onclick="openProject(${id})">${t('cancel')}</button><button class="btn pri" onclick="loadBom(${id},$('bTxt').value)">${t('orderRead')}</button>`});
+}
+async function bomFile(inp){
+  const f=inp.files[0],id=SH.id;inp.value='';if(!f)return;
+  const s=await fileText(f);s===null?openBom(id,t('orderXls')):loadBom(id,s);
+}
+function loadBom(id,text){
+  const lines=readBom(text);if(!lines.length)return openBom(id,t('bomNone'),text);
+  BM={id,text,lines};renderBom();
+}
+function renderBom(){
+  const p=projects.find(x=>x.id===BM.id);if(!p)return closeSheet();
+  const L=BM.lines,has=L.filter(l=>l.to).length,n=L.filter(l=>l.on).length,y=SH.kind==='bom'&&$('shBody')?$('shBody').scrollTop:0;
+  showSheet({kind:'bom',id:p.id,wide:true,title:`${ic('list')}<span>${t('bomT')}</span>`,
+   body:`<p class="muted" id="bSum">${t('bomSum',{a:num(has),b:num(L.length-has)})}</p>
+   <div class="olist">${L.map((l,k)=>{const it=items.find(i=>i.id===l.to),was=it&&p.parts.find(r=>r.id===it.id),s=it?it.qty>=l.qty?'ok':it.qty>0?'low':'out':'out';
+    return `<div class="oline${l.on?'':' off'}" style="--c:${ci(it?it.cat:l.cat)[1]}"><input type="checkbox" aria-label="${esc(l.name)}"${l.on?' checked':''} onchange="bomTick(${k},this)">
+     <div class="bn"><b>${esc(l.name)}</b><small><i class="led ${s}"></i> ${it?t('have',{n:num(it.qty)}):t('bomMiss')}</small></div><div class="bq">×${num(l.qty)}${was&&was.qty!==l.qty?`<small>${num(was.qty)} → ${num(l.qty)}</small>`:''}</div>
+     <select aria-label="${t('bomPick')}: ${esc(l.name)}" onpointerdown="orderFill(this)" onfocus="orderFill(this)" onchange="BM.lines[${k}].to=+this.value;renderBom()">${it?`<option value="${it.id}" selected>${esc(it.name)}</option>`:''}<option value="0"${it?'':' selected'}>${t('orderNew')}</option></select></div>`}).join('')}</div>`,
+   foot:`<button class="btn ghost" onclick="openBom(${p.id},'',BM.text)" title="${t('bomBack')}">${ic('edit')}<span class="bl">${t('bomBack')}</span></button><span class="sp"></span><button class="btn" onclick="openProject(${p.id})">${t('cancel')}</button><button class="btn pri" id="bGo" onclick="applyBom()"${n?'':' disabled'}>${ic('plus')}<span>${t('bomGo',{n:num(n)},n)}</span></button>`});
+  $('shBody').scrollTop=y;
+}
+function bomTick(k,el){BM.lines[k].on=el.checked;el.closest('.oline').classList.toggle('off',!el.checked);const n=BM.lines.filter(l=>l.on).length;$('bGo').disabled=!n;$('bGo').lastElementChild.textContent=t('bomGo',{n:num(n)},n)}
+function applyBom(){
+  const p=projects.find(x=>x.id===BM.id);if(!p)return closeSheet();
+  const now=Date.now(),todo=BM.lines.filter(l=>l.on),bakP=JSON.stringify(p.parts),fresh=[],need=new Map();let id=Math.max(now,...items.map(i=>i.id+1));
+  for(const l of todo){
+    let to=l.to;
+    if(!items.some(i=>i.id===to)){to=id++;fresh.push(to);items.push(migrate({id:to,name:l.name,cat:l.cat,qty:0,low:0,sku:l.sku,pkg:l.pkg,upd:now,hist:[]},0))}
+    need.set(to,(need.get(to)||0)+l.qty);
+  }
+  for(const[k,qty]of need){const r=p.parts.find(x=>x.id===k);if(r)r.qty=qty;else p.parts.push({id:k,qty})}
+  p.upd=now;BM=null;if(fresh.length&&!save())return;saveProj();askPersist();render();openProject(p.id);
+  toast(t('bomDone',{n:num(need.size)},need.size),t('undo'),()=>{p.parts=JSON.parse(bakP);items=items.filter(i=>!fresh.includes(i.id)||i.qty>0);save();saveProj();render();if(SH.kind==='project'&&SH.id===p.id)openProject(p.id);toast(t('restored'))});
+  autoFill();
 }
 
 /* ===================== QR etiketler ===================== */

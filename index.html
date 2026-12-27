@@ -439,6 +439,10 @@ mark{background:rgba(242,169,59,.28);color:inherit;border-radius:3px;padding:0 1
 textarea.mono{font-family:var(--mono);font-size:12.5px;white-space:pre}
 @media (max-width:560px){.oline{grid-template-columns:auto minmax(0,1fr) auto}.oline select{grid-column:2/-1}}
 .buy .bq small{display:block;font-weight:500;color:var(--tx3);font-size:11.5px}
+.ordout{display:flex;align-items:center;gap:12px;margin-top:16px}
+.ordout .btn{flex:none}
+.ordout p{margin:0}
+@media(max-width:520px){.ordout{flex-direction:column;align-items:stretch;gap:8px}}
 .total{display:flex;justify-content:space-between;align-items:baseline;padding:14px 0 0;margin-top:6px;border-top:1px solid var(--line2);font-weight:600}
 .total b{font-size:18px;font-variant-numeric:tabular-nums}
 .set{display:flex;flex-direction:column;gap:22px}
@@ -758,6 +762,7 @@ uploaded:'Photo added. Drag to adjust it.',lowL:'Alert at',valueL:'Value',bandsL
 link:'Link (shop or datasheet)',descL:'Notes',descPh:'Specs, where you bought it, which project…',
 cancel:'Cancel',save:'Save',add:'Add part',nameReq:'Give the part a name',saved:'Saved',added:'{n} added',auto:'auto',
 exists:'“{n}” is already in your vault ({q} pcs).',openIt:'Open it',duplicated:'Duplicate created',copySuffix:' (copy)',
+orderOut:'Order file (CSV)',orderOutD:'For the parts list upload of shops like LCSC, DigiKey or Mouser. When the parts arrive, “Import an order” reads the same file.',orderOutOk:'Order file downloaded',orderOutNo:'Downloaded. {n} parts have no shop part number, look those up by name.',orderOutNo_1:'Downloaded. 1 part has no shop part number, look it up by name.',
 orderT:'Import an order',orderIn:'Export your order as CSV from the shop (LCSC, DigiKey, Mouser and others), or copy the rows from Excel and paste them here. Quantities are added to your stock.',orderFile:'Choose a CSV file',orderPaste:'Or paste the rows, column names included',orderRead:'Read the rows',orderNone:'No parts found. The rows need a column with part numbers and one with quantities.',orderXls:'This is an Excel file. Save it as CSV, or copy the cells and paste them here.',orderCols:'Columns',orderSkip:'(none)',orderCur:'Prices are in',orderRate:'1 {a} in {b}',orderNoRate:'Without a rate, prices are left out.',orderNew:'New part',orderPick:'Add to',orderAll:'{n} rows, {a} new, {b} already in your vault',orderGo:'Add {n} parts to stock',orderGo_1:'Add 1 part to stock',orderDone:'{n} parts added to stock',orderDone_1:'1 part added to stock',orderBack:'Other file',skuL:'Shop part no.',skuPh:'e.g. C25804','r_name':'Part number','r_qty':'Quantity','r_price':'Unit price','r_desc':'Description','r_sku':'Shop part no.','r_pkg':'Package',
 scan:'Scan',scanT:'Scan a code',scanHint:'Point the camera at a label printed here, or at the square code on an LCSC, DigiKey or Mouser bag.',scanNo:'This browser can’t read codes with the camera. Your phone’s own camera app opens the labels you print here; the text of a bag code can go in the box below.',scanCam:'The camera didn’t open. Check that this page may use it.',scanBox:'Or enter the code or part number',scanGo:'Find',scanUnknown:'No part matches “{q}”.',scanHave:'In stock',scanAdd:'Add to stock',scanQty:'Pieces to add',scanNext:'Scan another',
 locs:'Locations',locsHint:'Write “ / ” between levels to nest them: Cabinet A / Drawer 3.',locNone:'No location',locKinds:'{n} types, {m} pcs',locKinds_1:'1 type, {m} pcs',locLabels:'Labels for all',locRename:'Rename',locNew:'New name for “{n}”. Parts inside move along.',locMoved:'“{n}” renamed',locClear:'Show all locations',locEmpty:'No locations yet. Give a part a location and it appears here.',locLabelsHint:'{n} location labels for A4 sheets (3 × 7, 63.5 × 38.1 mm). Scanning one shows what is inside.',locLabelsHint_1:'1 location label for A4 sheets (3 × 7, 63.5 × 38.1 mm). Scanning it shows what is inside.',
@@ -808,6 +813,7 @@ uploaded:'Fotoğraf eklendi. Sürükleyerek ayarlayabilirsin.',lowL:'Uyarı eşi
 link:'Bağlantı (satıcı veya datasheet)',descL:'Notlar',descPh:'Teknik özellikler, nereden aldın, hangi projede…',
 cancel:'Vazgeç',save:'Kaydet',add:'Parçayı ekle',nameReq:'Parçaya bir ad ver',saved:'Kaydedildi',added:'{n} eklendi',auto:'otomatik',
 exists:'“{n}” zaten depoda ({q} adet).',openIt:'Onu aç',duplicated:'Kopya oluşturuldu',copySuffix:' (kopya)',
+orderOut:'Sipariş dosyası (CSV)',orderOutD:'LCSC, DigiKey ve Mouser gibi mağazaların parça listesi yükleme sayfası için. Parçalar gelince aynı dosyayı “Siparişten parça ekle” ile okut.',orderOutOk:'Sipariş dosyası indirildi',orderOutNo:'İndirildi. {n} parçanın mağaza kodu yok, onları mağazada adıyla ara.',orderOutNo_1:'İndirildi. 1 parçanın mağaza kodu yok, onu mağazada adıyla ara.',
 orderT:'Siparişten parça ekle',orderIn:'Mağazadan siparişini CSV olarak indir (LCSC, DigiKey, Mouser ve diğerleri) ya da Excel’den satırları kopyalayıp buraya yapıştır. Adetler stoğuna eklenir.',orderFile:'CSV dosyası seç',orderPaste:'Ya da satırları sütun adlarıyla birlikte yapıştır',orderRead:'Satırları oku',orderNone:'Parça bulunamadı. Satırlarda parça numarası ve adet sütunu olmalı.',orderXls:'Bu bir Excel dosyası. CSV olarak kaydet ya da hücreleri kopyalayıp buraya yapıştır.',orderCols:'Sütunlar',orderSkip:'(yok)',orderCur:'Fiyatların para birimi',orderRate:'1 {a} kaç {b}',orderNoRate:'Kur yazmazsan fiyatlar alınmaz.',orderNew:'Yeni parça',orderPick:'Nereye eklensin',orderAll:'{n} satır, {a} yeni, {b} zaten depoda',orderGo:'{n} parçayı stoğa ekle',orderGo_1:'1 parçayı stoğa ekle',orderDone:'{n} parça stoğa eklendi',orderDone_1:'1 parça stoğa eklendi',orderBack:'Başka dosya',skuL:'Mağaza parça no',skuPh:'ör. C25804','r_name':'Parça numarası','r_qty':'Adet','r_price':'Birim fiyat','r_desc':'Açıklama','r_sku':'Mağaza parça no','r_pkg':'Kılıf',
 scan:'Okut',scanT:'Kod okut',scanHint:'Kamerayı buradan yazdırdığın bir etikete ya da LCSC, DigiKey veya Mouser torbasındaki kare koda tut.',scanNo:'Bu tarayıcı kamerayla kod okuyamıyor. Buradan yazdırdığın etiketleri telefonunun kendi kamera uygulaması açar; torba kodunun metnini aşağıdaki kutuya yazabilirsin.',scanCam:'Kamera açılmadı. Bu sayfanın kamera iznini kontrol et.',scanBox:'Ya da kodu veya parça numarasını yaz',scanGo:'Bul',scanUnknown:'“{q}” ile eşleşen parça yok.',scanHave:'Stokta',scanAdd:'Stoğa ekle',scanQty:'Eklenecek adet',scanNext:'Başka kod okut',
 locs:'Konumlar',locsHint:'İç içe koymak için araya “ / ” yaz: Dolap A / Çekmece 3.',locNone:'Konumu yok',locKinds:'{n} çeşit, {m} adet',locKinds_1:'1 çeşit, {m} adet',locLabels:'Hepsine etiket',locRename:'Yeniden adlandır',locNew:'“{n}” için yeni ad. İçindeki parçalar da taşınır.',locMoved:'“{n}” yeniden adlandırıldı',locClear:'Tüm konumları göster',locEmpty:'Henüz konum yok. Bir parçaya konum yazınca burada görünür.',locLabelsHint:'A4 etiket sayfası için {n} konum etiketi (3 × 7, 63,5 × 38,1 mm). Okutunca içindekiler açılır.',locLabelsHint_1:'A4 etiket sayfası için 1 konum etiketi (3 × 7, 63,5 × 38,1 mm). Okutunca içindekiler açılır.',
@@ -858,6 +864,7 @@ uploaded:'Foto hinzugefügt. Zum Anpassen ziehen.',lowL:'Warnschwelle',valueL:'W
 link:'Link (Shop oder Datenblatt)',descL:'Notizen',descPh:'Technische Daten, Bezugsquelle, Projekt…',
 cancel:'Abbrechen',save:'Speichern',add:'Teil hinzufügen',nameReq:'Gib dem Teil einen Namen',saved:'Gespeichert',added:'{n} hinzugefügt',auto:'auto',
 exists:'„{n}“ ist schon im Lager ({q} Stk.).',openIt:'Öffnen',duplicated:'Duplikat erstellt',copySuffix:' (Kopie)',
+orderOut:'Bestelldatei (CSV)',orderOutD:'Für den Stücklisten-Upload von Shops wie LCSC, DigiKey oder Mouser. Wenn die Teile da sind, liest „Bestellung importieren“ dieselbe Datei.',orderOutOk:'Bestelldatei heruntergeladen',orderOutNo:'Heruntergeladen. {n} Teile haben keine Shop-Nummer, suche sie im Shop nach Namen.',orderOutNo_1:'Heruntergeladen. 1 Teil hat keine Shop-Nummer, suche es im Shop nach Namen.',
 orderT:'Bestellung importieren',orderIn:'Exportiere deine Bestellung im Shop als CSV (LCSC, DigiKey, Mouser und andere) oder kopiere die Zeilen aus Excel und füge sie hier ein. Die Mengen kommen zu deinem Bestand dazu.',orderFile:'CSV-Datei wählen',orderPaste:'Oder die Zeilen samt Spaltennamen einfügen',orderRead:'Zeilen lesen',orderNone:'Keine Teile gefunden. Die Zeilen brauchen eine Spalte mit Teilenummern und eine mit Mengen.',orderXls:'Das ist eine Excel-Datei. Speichere sie als CSV oder kopiere die Zellen und füge sie hier ein.',orderCols:'Spalten',orderSkip:'(keine)',orderCur:'Preise sind in',orderRate:'1 {a} in {b}',orderNoRate:'Ohne Kurs werden die Preise weggelassen.',orderNew:'Neues Teil',orderPick:'Hinzufügen zu',orderAll:'{n} Zeilen, {a} neu, {b} schon im Lager',orderGo:'{n} Teile einbuchen',orderGo_1:'1 Teil einbuchen',orderDone:'{n} Teile eingebucht',orderDone_1:'1 Teil eingebucht',orderBack:'Andere Datei',skuL:'Shop-Teilenr.',skuPh:'z. B. C25804','r_name':'Teilenummer','r_qty':'Menge','r_price':'Stückpreis','r_desc':'Beschreibung','r_sku':'Shop-Teilenr.','r_pkg':'Gehäuse',
 scan:'Scannen',scanT:'Code scannen',scanHint:'Halte die Kamera auf ein hier gedrucktes Etikett oder auf den quadratischen Code einer Tüte von LCSC, DigiKey oder Mouser.',scanNo:'Dieser Browser kann keine Codes mit der Kamera lesen. Hier gedruckte Etiketten öffnet die Kamera-App deines Handys; den Text eines Tütencodes kannst du unten eingeben.',scanCam:'Die Kamera ließ sich nicht öffnen. Prüfe, ob diese Seite sie benutzen darf.',scanBox:'Oder Code oder Teilenummer eingeben',scanGo:'Suchen',scanUnknown:'Kein Teil passt zu „{q}“.',scanHave:'Im Bestand',scanAdd:'Einbuchen',scanQty:'Menge zum Einbuchen',scanNext:'Weiteren Code scannen',
 locs:'Lagerorte',locsHint:'Mit „ / “ verschachtelst du Orte: Schrank A / Schublade 3.',locNone:'Ohne Lagerort',locKinds:'{n} Arten, {m} Stück',locKinds_1:'1 Art, {m} Stück',locLabels:'Etiketten für alle',locRename:'Umbenennen',locNew:'Neuer Name für „{n}“. Die Teile darin ziehen mit um.',locMoved:'„{n}“ umbenannt',locClear:'Alle Lagerorte zeigen',locEmpty:'Noch keine Lagerorte. Gib einem Teil einen Lagerort, dann erscheint er hier.',locLabelsHint:'{n} Lagerort-Etiketten für A4-Bögen (3 × 7, 63,5 × 38,1 mm). Beim Scannen siehst du den Inhalt.',locLabelsHint_1:'1 Lagerort-Etikett für A4-Bögen (3 × 7, 63,5 × 38,1 mm). Beim Scannen siehst du den Inhalt.',
@@ -1440,19 +1447,26 @@ function projShort(){
   projects.filter(p=>!p.built).forEach(p=>pRows(p).forEach(({r,it})=>{const x=need[it.id]||(need[it.id]={it,n:0,ps:[]});x.n+=r.qty;x.ps.push(p.name)}));
   return Object.values(need).map(x=>({...x,short:x.n-x.it.qty})).filter(x=>x.short>0);
 }
-function shopCount(){const ids=new Set(items.filter(i=>stock(i)!=='ok').map(i=>i.id));projShort().forEach(x=>ids.add(x.it.id));return ids.size}
+/* One line per part. A part that is low and also short for a project is bought once, in the larger amount. */
+function buyLines(){
+  const m=new Map(items.filter(i=>stock(i)!=='ok').sort((a,b)=>a.qty-b.qty).map(it=>[it.id,{it,n:needBuy(it),ps:[],low:true}]));
+  for(const x of projShort()){const was=m.get(x.it.id);if(was){was.n=Math.max(was.n,x.short);was.ps=x.ps}else m.set(x.it.id,{it:x.it,n:x.short,ps:x.ps})}
+  return[...m.values()];
+}
+const shopCount=()=>buyLines().length;
 function buyRow(i,n,sub,k){return `<div class="buy" style="--c:${ci(i.cat)[1]}" data-b="${i.id}">${thumb(i)}<div class="bn"><b>${esc(i.name)}</b><small>${sub}</small></div>
   <div class="bq">${t('pcs',{n:num(n)})}${i.price?`<small>${money(n*i.price)}</small>`:''}</div><button class="btn sm" onclick="bought(${i.id},${n},this)">${ic('check')}${t('bought')}</button></div>`}
 function shopList(){
-  const l=items.filter(i=>stock(i)!=='ok').sort((a,b)=>a.qty-b.qty),ps=projShort();
+  const all=buyLines(),l=all.filter(x=>x.low),ps=all.filter(x=>!x.low);
   const title=`${ic('cart')}<span>${t('shop')}</span>`;
-  if(!l.length&&!ps.length)return showSheet({kind:'shop',title,body:`<div class="empty">${ILL_VAULT}<h3>${t('noMissing')}</h3><p>${t('noMissingD')}</p></div>`,foot:`<button class="btn ghost" onclick="openOrder()" title="${t('orderT')}">${ic('download')}<span class="bl">${t('orderT')}</span></button><span class="sp"></span><button class="btn" onclick="closeSheet()">${t('close')}</button>`});
-  const tot=l.reduce((s,i)=>s+needBuy(i)*(i.price||0),0)+ps.reduce((s,x)=>s+x.short*(x.it.price||0),0);
+  if(!all.length)return showSheet({kind:'shop',title,body:`<div class="empty">${ILL_VAULT}<h3>${t('noMissing')}</h3><p>${t('noMissingD')}</p></div>`,foot:`<button class="btn ghost" onclick="openOrder()" title="${t('orderT')}">${ic('download')}<span class="bl">${t('orderT')}</span></button><span class="sp"></span><button class="btn" onclick="closeSheet()">${t('close')}</button>`});
+  const tot=all.reduce((s,x)=>s+x.n*(x.it.price||0),0),forP=x=>x.ps.length?`${esc(x.ps.join(', '))} · `:'';
   showSheet({kind:'shop',title,
    body:`<p class="muted">${t('shopHint')}</p>
-   ${l.length?`<div class="sec">${ic('alert')}${t('lowStockSec')}</div>${l.map(i=>buyRow(i,needBuy(i),`${stLine(i)} · ${t('have',{n:num(i.qty)})}${i.loc?` · <span class="code">${esc(i.loc)}</span>`:''}`)).join('')}`:''}
-   ${ps.length?`<div class="sec">${ic('folder')}${t('forProjects')}</div>${ps.map(x=>buyRow(x.it,x.short,`${esc(x.ps.join(', '))} · ${t('have',{n:num(x.it.qty)})}`)).join('')}`:''}
-   ${tot?`<div class="total"><span>${t('estTotal')}</span><b>${money(tot)}</b></div>`:''}`,
+   ${l.length?`<div class="sec">${ic('alert')}${t('lowStockSec')}</div>${l.map(x=>buyRow(x.it,x.n,`${stLine(x.it)} · ${forP(x)}${t('have',{n:num(x.it.qty)})}${x.it.loc?` · <span class="code">${esc(x.it.loc)}</span>`:''}`)).join('')}`:''}
+   ${ps.length?`<div class="sec">${ic('folder')}${t('forProjects')}</div>${ps.map(x=>buyRow(x.it,x.n,`${forP(x)}${t('have',{n:num(x.it.qty)})}`)).join('')}`:''}
+   ${tot?`<div class="total"><span>${t('estTotal')}</span><b>${money(tot)}</b></div>`:''}
+   <div class="ordout"><button class="btn sm" onclick="exportOrder()">${ic('file')}${t('orderOut')}</button><p class="muted">${t('orderOutD')}</p></div>`,
    foot:`<button class="btn ghost" onclick="openOrder()" title="${t('orderT')}">${ic('download')}<span class="bl">${t('orderT')}</span></button><span class="sp"></span><button class="btn" onclick="closeSheet()">${t('close')}</button><button class="btn pri" onclick="copyList()">${ic('copy')}${t('copyList')}</button>`});
 }
 function bought(id,n,btn){
@@ -1462,9 +1476,18 @@ function bought(id,n,btn){
   if(row&&!RM()){row.classList.add('done');setTimeout(go,200)}else go();
 }
 function copyList(){
-  const a=items.filter(i=>stock(i)!=='ok').map(i=>`- ${i.name}: ${t('pcs',{n:needBuy(i)})}`),b=projShort().map(x=>`- ${x.it.name}: ${t('pcs',{n:x.short})} (${x.ps.join(', ')})`);
-  const txt=[...a,...b].join('\n');
+  const txt=buyLines().map(x=>`- ${x.it.name}: ${t('pcs',{n:num(x.n)})}${x.ps.length?` (${x.ps.join(', ')})`:''}`).join('\n');
   (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast(t('copied')),()=>prompt('',txt));
+}
+
+/* For the "upload a parts list" pages of the shops: English column names and commas in every language, because
+   they are read by the shop. "Import an order" recognises the same columns, so the file can come back in. */
+function exportOrder(){
+  const q=v=>{v=String(v??'').replace(/\s+/g,' ').trim();if(/^[=+@-]/.test(v))v="'"+v;return /[",]/.test(v)?`"${v.replace(/"/g,'""')}"`:v};
+  const all=buyLines(),none=all.filter(x=>!x.it.sku).length;
+  const rows=[['Supplier Part Number','Part Name','Quantity','Package','Description'],...all.map(({it,n})=>[it.sku,it.name,n,it.pkg,it.desc])];
+  download(`komponent-depo-order-${today()}.csv`,'\uFEFF'+rows.map(r=>r.map(q).join(',')).join('\r\n')+'\r\n','text/csv');
+  toast(none?t(none===1?'orderOutNo_1':'orderOutNo',{n:none}):t('orderOutOk'));
 }
 
 /* ===================== Ayarlar + yedek ===================== */

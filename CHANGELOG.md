@@ -4,6 +4,8 @@ All notable changes to Komponent Depo. Dates are YYYY-MM-DD.
 
 ## [Unreleased]
 
+## [2.5.0] - 2026-12-28
+
 ### Added
 - **One inventory on two devices.** Loading a backup now asks what to do. *Merge* brings the lists of your phone and computer together: parts that are only on one side are kept, and of a part changed on both the latest version stays. You see how many parts are new or newer before anything happens. Projects are merged too. *Replace* works as before, and both can be undone; until now, loading a backup removed the current list for good.
 - **Paste a parts list into a project.** Copy the list from a project page, a chat or a KiCad, EasyEDA or JLCPCB parts file. Each line ("3x 10k resistor", "Servo: 2 pcs") is matched with your stock, by part number, name or value; a 1k resistor is never taken for a 10k one. You check every row first. Missing parts join the vault with 0 in stock, so the shopping list picks them up, and undo takes the whole list back.
@@ -72,7 +74,8 @@ All notable changes to Komponent Depo. Dates are YYYY-MM-DD.
 
 First public version: parts with photos found by name, photo editor, shopping list, stock history, three languages.
 
-[Unreleased]: https://github.com/cankaragoz11/komponent-depo/compare/v2.4.0...HEAD
+[Unreleased]: https://github.com/cankaragoz11/komponent-depo/compare/v2.5.0...HEAD
+[2.5.0]: https://github.com/cankaragoz11/komponent-depo/compare/v2.4.0...v2.5.0
 [2.4.0]: https://github.com/cankaragoz11/komponent-depo/compare/v2.3.0...v2.4.0
 [2.3.0]: https://github.com/cankaragoz11/komponent-depo/compare/v2.2.0...v2.3.0
 [2.2.0]: https://github.com/cankaragoz11/komponent-depo/compare/v2.1.0...v2.2.0

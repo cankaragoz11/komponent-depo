@@ -158,7 +158,7 @@ The site works offline after your first visit, and you can install it as an app 
 <details>
 <summary><b>Where is my data? Can I use it on my phone and my computer?</b></summary>
 
-Your parts are stored in the browser you use (IndexedDB, so photos no longer hit a 5 MB limit), on that device only. Inventories saved by older versions move over automatically the first time you open the app. To move them, use **Settings → Back up (JSON)** on one device and **Restore backup** on the other. Clearing the browser’s site data deletes the inventory, so keep a backup.
+Your parts are stored in the browser you use (IndexedDB, so photos no longer hit a 5 MB limit), on that device only. Inventories saved by older versions move over automatically the first time you open the app. To move them, use **Settings → Back up (JSON)** on one device and **Restore backup** on the other; *Merge* keeps what is on both sides, so you can go back and forth between a phone and a computer. Clearing the browser’s site data deletes the inventory, so keep a backup.
 </details>
 
 <details>
@@ -238,7 +238,7 @@ Bug reports, ideas and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBU
 
 ### ❓ Sık sorulanlar
 
-- **Verim nerede, telefonda ve bilgisayarda aynı anda kullanabilir miyim?** Veriler kullandığın tarayıcıda, o cihazda saklanır (IndexedDB; fotoğraflar artık 5 MB sınırına takılmaz, eski sürümlerin verisi ilk açılışta kendiliğinden taşınır). Taşımak için bir cihazda **Yedekle**, diğerinde **Yedeği geri yükle** kullan. Tarayıcı verilerini silmek envanteri de siler; yedek almayı unutma.
+- **Verim nerede, telefonda ve bilgisayarda aynı anda kullanabilir miyim?** Veriler kullandığın tarayıcıda, o cihazda saklanır (IndexedDB; fotoğraflar artık 5 MB sınırına takılmaz, eski sürümlerin verisi ilk açılışta kendiliğinden taşınır). Taşımak için bir cihazda **Yedekle**, diğerinde **Yedeği geri yükle** kullan; *Birleştir* iki taraftakini de korur, telefon ile bilgisayar arasında gidip gelebilirsin. Tarayıcı verilerini silmek envanteri de siler; yedek almayı unutma.
 - **“Fotoğraf kaynaklarına ulaşılamadı” diyor.** Kaynaklar kısa sürede yapılabilecek arama sayısını sınırlıyor. Birkaç saniye bekleyip adı tekrar yaz ya da kendi fotoğrafını yükle.
 - **Etiketteki QR kod neyi açıyor?** `…/komponent-depo/?q=<parça adı>` adresini; okutan cihazdaki uygulamada o parçayı arar. Envanterinin olduğu telefonla okut.
 

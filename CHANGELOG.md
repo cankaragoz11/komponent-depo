@@ -5,6 +5,7 @@ All notable changes to Komponent Depo. Dates are YYYY-MM-DD.
 ## [Unreleased]
 
 ### Added
+- **Paste a parts list into a project.** Copy the list from a project page, a chat or a KiCad, EasyEDA or JLCPCB parts file. Each line ("3x 10k resistor", "Servo: 2 pcs") is matched with your stock, by part number, name or value; a 1k resistor is never taken for a 10k one. You check every row first. Missing parts join the vault with 0 in stock, so the shopping list picks them up, and undo takes the whole list back.
 - **Order file.** The shopping list downloads as a CSV with shop part number, name, quantity and package, for the parts list upload of shops like LCSC, DigiKey or Mouser. It says how many parts have no shop part number. When the parts arrive, *Import an order* reads the same file and adds them to stock.
 
 ### Fixed

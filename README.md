@@ -45,6 +45,8 @@ Drag to center, scroll to zoom, rotate, switch between *Fill* and *Fit*, pick a 
 ### 🧩 Projects and parts lists
 Group the parts a build needs. Each part shows need vs. have with a stock light, and the project tells you whether it can be built. **Build ×1** takes the parts out of stock (with undo).
 
+**Paste a parts list** from a project page or a KiCad, EasyEDA or JLCPCB file and every line is matched with what you already own; the rest goes on the shopping list.
+
 </td>
 <td valign="top">
 

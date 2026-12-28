@@ -4,6 +4,8 @@ All notable changes to Komponent Depo. Dates are YYYY-MM-DD.
 
 ## [Unreleased]
 
+## [2.5.1] - 2026-12-29
+
 ### Fixed
 - **Photos arrive much faster.** Openverse allows visitors without an account ten searches a day and refused every one of ours, and the app waited and asked again each time. It is now asked only when Wikimedia Commons has few photos of a part, at most once per part, and not again for a while once it says no. In our test the photos of the six example parts took 6 seconds instead of 19.
 
@@ -77,7 +79,8 @@ All notable changes to Komponent Depo. Dates are YYYY-MM-DD.
 
 First public version: parts with photos found by name, photo editor, shopping list, stock history, three languages.
 
-[Unreleased]: https://github.com/cankaragoz11/komponent-depo/compare/v2.5.0...HEAD
+[Unreleased]: https://github.com/cankaragoz11/komponent-depo/compare/v2.5.1...HEAD
+[2.5.1]: https://github.com/cankaragoz11/komponent-depo/compare/v2.5.0...v2.5.1
 [2.5.0]: https://github.com/cankaragoz11/komponent-depo/compare/v2.4.0...v2.5.0
 [2.4.0]: https://github.com/cankaragoz11/komponent-depo/compare/v2.3.0...v2.4.0
 [2.3.0]: https://github.com/cankaragoz11/komponent-depo/compare/v2.2.0...v2.3.0

@@ -4,6 +4,9 @@ All notable changes to Komponent Depo. Dates are YYYY-MM-DD.
 
 ## [Unreleased]
 
+### Fixed
+- **Photos arrive much faster.** Openverse allows visitors without an account ten searches a day and refused every one of ours, and the app waited and asked again each time. It is now asked only when Wikimedia Commons has few photos of a part, at most once per part, and not again for a while once it says no. In our test the photos of the six example parts took 6 seconds instead of 19.
+
 ## [2.5.0] - 2026-12-28
 
 ### Added

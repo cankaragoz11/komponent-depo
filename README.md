@@ -29,7 +29,7 @@
 <td width="50%" valign="top">
 
 ### 📷 Photos found by name
-Type `ESP32`, `HC-SR04` or `BC547` and the app searches **Wikimedia Commons**, **Wikipedia** and **Openverse**, then shows up to **12 photos of that part**. Logos, diagrams, pinouts and unrelated pictures are filtered out. Turkish and German part names are translated for the search.
+Type `ESP32`, `HC-SR04` or `BC547` and the app searches **Wikimedia Commons** and **Wikipedia** (and **Openverse** when those have little), then shows up to **12 photos of that part**. Logos, diagrams, pinouts and unrelated pictures are filtered out. Turkish and German part names are translated for the search.
 
 </td>
 <td width="50%" valign="top">
@@ -212,7 +212,7 @@ Bug reports, ideas and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBU
 
 ### ✨ Özellikler
 
-- 📷 **Adıyla fotoğraf bulur.** `ESP32`, `HC-SR04`, `BC547` yazarsın; Wikimedia Commons, Wikipedia ve Openverse’te aranır, o parçanın **12’ye kadar fotoğrafı** gösterilir. Logolar, şemalar ve alakasız resimler elenir. Türkçe parça adları arama için İngilizceye çevrilir.
+- 📷 **Adıyla fotoğraf bulur.** `ESP32`, `HC-SR04`, `BC547` yazarsın; Wikimedia Commons ve Wikipedia’da (az sonuç çıkarsa Openverse’te de) aranır, o parçanın **12’ye kadar fotoğrafı** gösterilir. Logolar, şemalar ve alakasız resimler elenir. Türkçe parça adları arama için İngilizceye çevrilir.
 - 🎯 **Fotoğraf düzenleyici.** Sürükleyerek ortala, yakınlaştır, döndür, *Doldur / Sığdır*, zemin rengi seç. Kendi fotoğrafını sürükleyip bırakabilir, yapıştırabilir ya da yükleyebilirsin.
 - 🧩 **Projeler ve malzeme listesi.** Bir yapımın ihtiyaç duyduğu parçaları grupla; her parça için gerekli / stokta sayısını ve durum ışığını gör. **Yap ×1** parçaları stoktan düşer (geri alınabilir).
 - ⌘ **Komut paleti.** <kbd>Ctrl</kbd> <kbd>K</kbd> ile her parçaya ve projeye atla, az stoğu filtrele, tema veya dil değiştir, etiket yazdır, yedek al.

@@ -1948,6 +1948,19 @@ async function jget(u,ms=8000){
   const c=new AbortController(),tm=setTimeout(()=>c.abort(),ms);
   try{let r=await fetch(u,{signal:c.signal});if(r.status===429){await new Promise(z=>setTimeout(z,1500));r=await fetch(u,{signal:c.signal})}if(!r.ok)throw 0;return await r.json()}finally{clearTimeout(tm)}
 }
+/* Openverse kayıtsız kullanıma günde 10 arama ve sayfada en çok 20 sonuç verir: yalnız gerekince sorulur, "dolu" derse o gün bir daha sorulmaz */
+const OV_KEY='kd_ov_off';
+async function openverse(s){
+  let off=0;try{off=+localStorage.getItem(OV_KEY)||0}catch{}
+  if(Date.now()<off)return null;
+  const c=new AbortController(),tm=setTimeout(()=>c.abort(),6000);
+  try{
+    const r=await fetch(`https://api.openverse.org/v1/images/?q=${encodeURIComponent(s)}&page_size=20&category=photograph&mature=false`,{signal:c.signal});
+    if(r.ok)return await r.json();
+    if(r.status===429||r.status===401)try{localStorage.setItem(OV_KEY,Date.now()+(clamp(+r.headers.get('retry-after')||0,3600,86400)*1000))}catch{}
+  }catch{}finally{clearTimeout(tm)}
+  return null;
+}
 const pagesOf=o=>Object.values(o?.query?.pages||{}).sort((a,b)=>(a.index||0)-(b.index||0));
 /* Türkçe/Almanca parça kelimeleri → İngilizce (fotoğraf kaynakları İngilizce etiketli) */
 const EN_WORDS={direnc:'resistor',kondansator:'capacitor',kapasitor:'capacitor',transistor:'transistor',diyot:'diode',sensor:'sensor',nem:'moisture',toprak:'soil',
@@ -2012,10 +2025,9 @@ async function findImgs(q){
   const g=P.parts.length&&CAT_EN[guess(q)];
   const seen=new Set(),dk={},T=[[],[]];let ok=false,sugg=false;
   const add=(tier,u,title,fk)=>{const d=dupKey(title);if(!u||seen.has(fk)||(dk[d]||0)>=2)return;seen.add(fk);dk[d]=(dk[d]||0)+1;T[tier].push(u)};
-  const run=async(s,ctxTry)=>{
-    const [cm,ov,wk]=await Promise.allSettled([
+  const run=async(s,ctxTry,first)=>{
+    const [cm,wk]=await Promise.allSettled([
       jget(`https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=50&gsrsearch=${encodeURIComponent(s+' filetype:bitmap')}&prop=imageinfo&iiprop=url|mime|size&iiurlwidth=600&format=json&origin=*`),
-      single&&!ctxTry?Promise.resolve(null):jget(`https://api.openverse.org/v1/images/?q=${encodeURIComponent(s)}&page_size=40&category=photograph&mature=false`),
       sugg?Promise.resolve(null):jget(`https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(en)}&srinfo=suggestion&srlimit=1&generator=search&gsrlimit=1&gsrsearch=${encodeURIComponent(en)}&prop=pageimages&piprop=thumbnail|name&pithumbsize=600&format=json&origin=*`)
     ]);
     if(cm.status==='fulfilled')ok=true; /* ana kaynak yanıt vermediyse 'bulunamadı' deme */
@@ -2039,20 +2051,21 @@ async function findImgs(q){
       C.push([tr*50+k+(t.length>60?12:0)+(ii.mime==='image/png'?8:0)+(IMG_MEH.test(t)?14:0)-(lead?6:0),tr,ii.thumburl||ii.url,t,'wm:'+flat(t.replace(/\.[a-z0-9]+$/i,''))]);
     });
     C.sort((a,b)=>a[0]-b[0]);
-    /* Openverse: yalnız fotoğraflar; başlık + etiketlerle eşleşme */
-    const O=[];
-    if(ov.status==='fulfilled'&&ov.value)for(const r of ov.value.results||[]){
+    /* Openverse: Commons'ta tam eşleşen azsa, parça başına bir kez; başlık + etiketlerle eşleşme */
+    const O=[],c0=C.filter(x=>!x[1]);
+    const ov=first&&!(single&&!ctxTry)&&c0.length<6?await openverse(s):null;
+    for(const r of ov?.results||[]){
       const t=r.title||'',tx=t+' '+(r.tags||[]).map(x=>x.name).join(' '),tr=tierOf(tx,K,ctxTry);
       if(!r.thumbnail||IMG_BAD.test(t)||tr<0)continue;
       O.push([tr,r.thumbnail,t||r.id,r.source==='wikimedia'?'wm:'+flat(t):'ov:'+r.id]);
     }
-    const c0=C.filter(x=>!x[1]),o0=O.filter(x=>!x[0]);
+    const o0=O.filter(x=>!x[0]);
     c0.slice(0,6).forEach(x=>add(0,x[2],x[3],x[4]));
     for(let i=0;i<Math.max(c0.length,o0.length);i++){if(o0[i])add(0,o0[i][1],o0[i][2],o0[i][3]);if(c0[i+6])add(0,c0[i+6][2],c0[i+6][3],c0[i+6][4])}
     C.filter(x=>x[1]).forEach(x=>add(1,x[2],x[3],x[4]));O.filter(x=>x[0]).forEach(x=>add(1,x[1],x[2],x[3]));
   };
   for(let i=0;i<tries.length&&i<6;i++){
-    await run(tries[i],/electronic$/.test(tries[i]));
+    await run(tries[i],/electronic$/.test(tries[i]),i===0);
     if(T[0].length>=12)break;
   }
   /* nadir parça numarası (ör. BC547): kategorisinden yedek fotoğraflar */

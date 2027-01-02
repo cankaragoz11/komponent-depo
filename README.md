@@ -26,6 +26,20 @@
 
 <table>
 <tr>
+<td valign="top">
+
+### 📚 Part catalogue
+More than **190 common parts** ready to add: resistors, chips, sensors, Arduino and ESP32 boards, displays, motors. Search in English, Turkish or German, set how many you have and add them all at once.
+
+</td>
+<td valign="top">
+
+### 💡 What can I build?
+**24 project ideas** are compared with your vault, and the ones you can build right now come first. Each has its parts, the wiring pin by pin and a warning where something can break.
+
+</td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 
 ### 📷 Photos found by name
@@ -44,6 +58,8 @@ Drag to center, scroll to zoom, rotate, switch between *Fill* and *Fit*, pick a 
 
 ### 🧩 Projects and parts lists
 Group the parts a build needs. Each part shows need vs. have with a stock light, and the project tells you whether it can be built. **Build ×1** takes the parts out of stock (with undo).
+
+**New projects start step by step**: pick a ready idea, plan your own or paste a list.
 
 **Paste a parts list** from a project page or a KiCad, EasyEDA or JLCPCB file and every line is matched with what you already own; the rest goes on the shopping list.
 
@@ -213,6 +229,9 @@ Bug reports, ideas and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBU
 ### ✨ Özellikler
 
 - 📷 **Adıyla fotoğraf bulur.** `ESP32`, `HC-SR04`, `BC547` yazarsın; Wikimedia Commons ve Wikipedia’da (az sonuç çıkarsa Openverse’te de) aranır, o parçanın **12’ye kadar fotoğrafı** gösterilir. Logolar, şemalar ve alakasız resimler elenir. Türkçe parça adları arama için İngilizceye çevrilir.
+- 📚 **Parça kataloğu.** Direnç, entegre, sensör, Arduino ve ESP32 kartları, ekran ve motor gibi **190’dan fazla hazır parça**. Ara, kaç tane olduğunu yaz, hepsini birden ekle.
+- 💡 **Elimdekilerle ne yapabilirim?** **24 proje fikri** deponla karşılaştırılır, hemen yapabileceklerin en üstte çıkar. Her birinde parça listesi, bacak bacak bağlantı ve dikkat edilecekler var.
+- 🪜 **Adım adım yeni proje.** Hazır fikir seç, kendin planla ya da parça listesi yapıştır; eksikler alışveriş listene gider.
 - 🎯 **Fotoğraf düzenleyici.** Sürükleyerek ortala, yakınlaştır, döndür, *Doldur / Sığdır*, zemin rengi seç. Kendi fotoğrafını sürükleyip bırakabilir, yapıştırabilir ya da yükleyebilirsin.
 - 🧩 **Projeler ve malzeme listesi.** Bir yapımın ihtiyaç duyduğu parçaları grupla; her parça için gerekli / stokta sayısını ve durum ışığını gör. **Yap ×1** parçaları stoktan düşer (geri alınabilir).
 - ⌘ **Komut paleti.** <kbd>Ctrl</kbd> <kbd>K</kbd> ile her parçaya ve projeye atla, az stoğu filtrele, tema veya dil değiştir, etiket yazdır, yedek al.

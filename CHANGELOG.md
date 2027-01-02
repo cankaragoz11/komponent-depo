@@ -5,7 +5,8 @@ All notable changes to Komponent Depo. Dates are YYYY-MM-DD.
 ## [Unreleased]
 
 ### Added
-- **Part catalogue.** 180 common parts, from resistors and sensors to Arduino and ESP32 boards, motors and displays, ready to add. Search in English, Turkish or German ("temperature", "sıcaklık"), set how many you have and add them all at once. Parts you already own show their stock and are topped up.
+- **Part catalogue.** More than 190 common parts, from resistors and sensors to Arduino and ESP32 boards, motors and displays, ready to add. Search in English, Turkish or German ("temperature", "sıcaklık"), set how many you have and add them all at once. Parts you already own show their stock and are topped up.
+- While you type the name of a new part, matching catalogue entries appear below it. One tap fills in the category, package and description.
 
 ### Fixed
 - A 22k resistor was taken for a 2.2k one (and 47k for 4.7k) when an order or a parts list was imported, because the decimal point was ignored.

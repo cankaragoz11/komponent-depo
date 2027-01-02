@@ -89,3 +89,16 @@ test('a part that is not in the catalogue can be added by hand from there', asyn
   await page.click('#ctList button');
   await expect(page.locator('#f_name')).toHaveValue('flux capacitor 88');
 });
+
+test('typing a name suggests catalogue parts and one tap fills the form', async ({ page }) => {
+  await open(page);
+  await page.click('#newBtn');
+  await page.locator('#f_name').pressSequentially('bme');
+  await page.click('#ctSug .chip');
+  await expect(page.locator('#f_name')).toHaveValue('BME280');
+  await expect(page.locator('#f_cat')).toHaveValue('sen');
+  await expect(page.locator('#f_desc')).toHaveValue('Temperature and humidity sensor · 3.3 V · I²C');
+  await expect(page.locator('#f_qty')).toBeFocused();
+  await page.locator('#f_name').fill('something else');
+  await expect(page.locator('#ctSug .chip')).toHaveCount(0);
+});

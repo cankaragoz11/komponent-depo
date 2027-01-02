@@ -425,6 +425,8 @@ mark{background:rgba(242,169,59,.28);color:inherit;border-radius:3px;padding:0 1
 .cam[hidden]{display:none}
 .cam video{width:100%;height:100%;object-fit:cover;display:block}
 .cam i{position:absolute;inset:18% 26%;border:2px solid #fff;border-radius:12px;box-shadow:0 0 0 999px rgb(0 0 0/.35)}
+.ctsug{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.ctsug:empty{display:none}
 .ctq{margin:14px 0 12px}
 .ctc{margin-bottom:0}
 #ctList .sec{margin:20px 0 2px}
@@ -1821,7 +1823,7 @@ function openForm(id,pre){
   const d=it||{cat:guess(p.name)||'mod',qty:1,low:2,loc:locSel||'',price:'',desc:'',img:'',pkg:'',sku:'',url:'',crop:DEFCROP,...p};
   F={id:it?it.id:null,img:safeImg(d.img),crop:{...DEFCROP,...d.crop},autoImg:'',catTouched:!!it,noAuto:false,cleared:false};
   showSheet({kind:'form',id:F.id||0,wide:true,title:`${ic(it?'edit':'plus')}<span>${it?t('editTitle'):t('newPart')}</span>`,
-  body:`<div class="f"><label for="f_name">${t('f_name')}</label><input id="f_name" value="${esc(d.name)}" placeholder="${t('f_namePh')}" oninput="onName()" autocomplete="off" required enterkeyhint="done"><div class="hint" id="dupe"></div></div>
+  body:`<div class="f"><label for="f_name">${t('f_name')}</label><input id="f_name" value="${esc(d.name)}" placeholder="${t('f_namePh')}" oninput="onName()" autocomplete="off" required enterkeyhint="done"><div class="ctsug" id="ctSug"></div><div class="hint" id="dupe"></div></div>
   <div class="f"><div class="lbl">${ic('image')}${t('photo')}</div>
    <div class="ph crop" id="crop" tabindex="0" style="--c:${ci(d.cat)[1]}"><img id="cimg" referrerpolicy="no-referrer" alt="" draggable="false" hidden><div class="cmsg" id="cmsg"></div><div class="guides"></div><div class="drop">${t('dropHere')}</div></div>
    <div class="ctrl" id="ctrl">
@@ -1859,6 +1861,7 @@ function onName(init){
   const ex=!F.id&&v&&items.find(x=>x.name.toLowerCase()===v.toLowerCase());
   $('dupe').innerHTML=ex?`${ic('alert')}${t('exists',{n:esc(ex.name),q:ex.qty})} <button class="lnk" onclick="detail(${ex.id})">${t('openIt')}</button>`:'';
   if(!F.catTouched&&!init){const g=guess(v);if(g&&g!==$('f_cat').value){$('f_cat').value=g;$('crop').style.setProperty('--c',ci(g)[1])}$('autoT').hidden=!g}
+  if(!init)ctSuggest(v);
   $('gimg').href=gImg(v);
   clearTimeout(tm);tm=setTimeout(searchImgs,init?0:550);
 }
@@ -2460,6 +2463,16 @@ function catFind(q,cat){
     const text=trNorm([...c.names,...CTYPE[c.type],c.spec,c.pkg].join(' ').replace(/²/g,'2').replace(/₂/g,'2')),f=flat(text);return ws.every(w=>text.includes(w)||f.includes(w))});
 }
 
+/* While a name is typed in the form, catalogue entries that contain it are one tap away. */
+function ctSuggest(v){
+  const L=v.length<2||F.id?[]:catFind(v).filter(c=>c.names.some(n=>wordsOf(v).every(w=>trNorm(n).includes(w)||flat(n).includes(w)))&&catName(c)!==v).slice(0,4);
+  $('ctSug').innerHTML=L.map(c=>`<button type="button" class="chip" style="--c:${ci(c.cat)[1]}" title="${esc(catDesc(c))}" onclick="ctFill(${c.id})"><i class="sw"></i>${esc(catName(c))}</button>`).join('');
+}
+function ctFill(id){
+  const c=CATALOG[id];$('f_name').value=catName(c);$('f_cat').value=c.cat;F.catTouched=true;$('autoT').hidden=true;$('crop').style.setProperty('--c',ci(c.cat)[1]);
+  if(!$('f_pkg').value)$('f_pkg').value=c.pkg;if(!$('f_desc').value)$('f_desc').value=catDesc(c);
+  onName();$('f_qty').focus();$('f_qty').select();
+}
 let CT={q:'',cat:'',pick:new Map()};
 function openCatalog(q=''){
   CT={q,cat:'',pick:new Map()};

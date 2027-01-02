@@ -425,6 +425,16 @@ mark{background:rgba(242,169,59,.28);color:inherit;border-radius:3px;padding:0 1
 .cam[hidden]{display:none}
 .cam video{width:100%;height:100%;object-fit:cover;display:block}
 .cam i{position:absolute;inset:18% 26%;border:2px solid #fff;border-radius:12px;box-shadow:0 0 0 999px rgb(0 0 0/.35)}
+.ctq{margin:14px 0 12px}
+.ctc{margin-bottom:0}
+#ctList .sec{margin:20px 0 2px}
+.ctr{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.ctr .bn{flex:1;min-width:0}
+.ctr .bn b{display:flex;align-items:center;gap:8px;font-weight:600;overflow-wrap:anywhere}
+.ctr .bn b::before{content:"";width:7px;height:7px;border-radius:2px;background:var(--c);flex:none}
+.ctr .bn small{display:block;font-size:12px;color:var(--tx3);padding-left:15px}
+.ctr .cth{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--tx2);white-space:nowrap}
+.ctr .cta{width:34px;padding:0}
 .oline.scanrow{grid-template-columns:auto minmax(0,1fr) auto}
 .oline{display:grid;grid-template-columns:auto minmax(0,1fr) auto minmax(110px,150px);align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
 .oline input{width:18px;height:18px;accent-color:var(--acc)}
@@ -688,6 +698,7 @@ button,a,.chip,.tab,.seg button{-webkit-touch-callout:none}
       <select id="srt" onchange="grid(true)" data-it="sortBy"></select>
       <div class="seg" role="group" data-it="view"><button data-v="grid" onclick="setView('grid')" data-it="gridView"><svg class="i"><use href="#i-grid"/></svg></button><button data-v="list" onclick="setView('list')" data-it="listView"><svg class="i"><use href="#i-list"/></svg></button></div>
       <button class="btn" id="locBtn" onclick="openLocs()"><svg class="i"><use href="#i-pin"/></svg><span data-i="locs"></span></button>
+      <button class="btn" id="catBtn" onclick="openCatalog()" data-it="catT"><svg class="i"><use href="#i-layers"/></svg><span data-i="catS"></span></button>
       <button class="btn" id="scanBtn" onclick="openScan()"><svg class="i"><use href="#i-qr"/></svg><span data-i="scan"></span></button>
       <button class="btn" id="calcBtn" data-it="calcT" onclick="openCalc()"><svg class="i"><use href="#i-bolt"/></svg><span data-i="calc"></span></button>
       <button class="btn" id="selBtn" data-it="select" onclick="toggleSelect()" aria-pressed="false"><svg class="i"><use href="#i-select"/></svg><span data-i="select"></span></button>
@@ -737,7 +748,8 @@ button,a,.chip,.tab,.seg button{-webkit-touch-callout:none}
 <script>
 /* ===================== Diller ===================== */
 const I18N={
-en:{pinsL:'Pins',pinsDip:'Seen from above, notch at the top.',pinsTo92:'Flat, printed side facing you, legs down.',pinsTo:'Printed side facing you, legs down.',pinsNote:'Makers sometimes change the order, so check the datasheet before you connect power.',pinsTwo:'This part is sold with two different orders (E-B-C and C-B-E). Test yours with a multimeter first.',app:'Component Vault',tagline:'Count, find and restock your parts',skip:'Skip to content',parts:'Parts',projects:'Projects',shop:'Shopping list',newPart:'New part',newProject:'New project',
+en:{catT:'Part catalogue',catS:'Catalogue',catIn:'Choose what you have with + and set how many. Name, category and description are filled in for you.',catPh:'Search: ESP32, temperature, 10k…',catGo:'Add {n} parts',catGo_1:'Add 1 part',catNone:'Not in the catalogue',catNoneD:'You can still add it by typing its name.',catDone:'{n} parts added to stock',catDone_1:'1 part added to stock',catPick:'Pick from the catalogue',catAdd:'Add {n}',catLess:'One fewer: {n}',catMore:'One more: {n}',
+pinsL:'Pins',pinsDip:'Seen from above, notch at the top.',pinsTo92:'Flat, printed side facing you, legs down.',pinsTo:'Printed side facing you, legs down.',pinsNote:'Makers sometimes change the order, so check the datasheet before you connect power.',pinsTwo:'This part is sold with two different orders (E-B-C and C-B-E). Test yours with a multimeter first.',app:'Component Vault',tagline:'Count, find and restock your parts',skip:'Skip to content',parts:'Parts',projects:'Projects',shop:'Shopping list',newPart:'New part',newProject:'New project',
 cmdPh:'Search or run a command…',searchPh:'Search parts, categories, locations, notes…',sortBy:'Sort',view:'View',status:'Status',
 allStock:'All stock',st_ok:'In stock',st_low:'Low stock',st_out:'Out of stock',favs:'Favorites',
 sort_new:'Newest',sort_upd:'Recently updated',sort_az:'Name A–Z',sort_qa:'Qty: low → high',sort_qd:'Qty: high → low',sort_val:'Stock value (high)',
@@ -789,7 +801,8 @@ shortcuts:'Shortcuts',kSearch:'search',kCmd:'commands',kNew:'new',kEsc:'close',k
 demoProj:'Obstacle-avoiding robot',demoProjNote:'Arduino drives two motors; the ultrasonic sensor stops it before walls.',
 c_cap:'Capacitor',c_res:'Resistor',c_tr:'Transistor',c_ic:'IC / Chip',c_led:'LED / Display',c_sen:'Sensor',c_mod:'Module / Board',c_cab:'Cable / Connector',c_pwr:'Power',c_mot:'Motor / Relay',c_tool:'Tool / Equipment',c_oth:'Other',
 d1:'ATmega328P development board. 14 digital I/O, 6 analog inputs, USB programming.',d2:'Dual-core microcontroller with WiFi + Bluetooth.',d3:'1/4W carbon film, 5% tolerance. For pull-up / pull-down.',d4:'Digital temperature (-40~80°C) and humidity (0-100%) sensor.',d5:'Standard 5mm red LED, 20mA.',d6:'Distance sensor, 2–400 cm, 5V.',l1:'Shelf 1',l2:'Drawer A',l3:'Box 3',l4:'Drawer B'},
-tr:{pinsL:'Bacaklar',pinsDip:'Üstten görünüş, çentik yukarıda.',pinsTo92:'Yazılı düz yüzü sana bakıyor, bacaklar aşağıda.',pinsTo:'Yazılı yüzü sana bakıyor, bacaklar aşağıda.',pinsNote:'Üreticiler bazen sırayı değiştirir; güç vermeden önce datasheet\'e bak.',pinsTwo:'Bu parça iki farklı sırayla satılıyor (E-B-C ve C-B-E). Önce multimetreyle ölç.',app:'Komponent Depo',tagline:'Parçalarını say, bul, eksikleri gör',skip:'İçeriğe geç',parts:'Parçalar',projects:'Projeler',shop:'Alınacaklar',newPart:'Yeni parça',newProject:'Yeni proje',
+tr:{catT:'Parça kataloğu',catS:'Katalog',catIn:'Elinde olanları + ile seç, kaç tane olduğunu yaz. Ad, kategori ve açıklama kendiliğinden dolar.',catPh:'Ara: ESP32, sıcaklık, 10k…',catGo:'{n} parçayı ekle',catGo_1:'1 parçayı ekle',catNone:'Katalogda yok',catNoneD:'Adını yazarak yine de ekleyebilirsin.',catDone:'{n} parça stoğa eklendi',catDone_1:'1 parça stoğa eklendi',catPick:'Katalogdan seç',catAdd:'{n} ekle',catLess:'Bir azalt: {n}',catMore:'Bir artır: {n}',
+pinsL:'Bacaklar',pinsDip:'Üstten görünüş, çentik yukarıda.',pinsTo92:'Yazılı düz yüzü sana bakıyor, bacaklar aşağıda.',pinsTo:'Yazılı yüzü sana bakıyor, bacaklar aşağıda.',pinsNote:'Üreticiler bazen sırayı değiştirir; güç vermeden önce datasheet\'e bak.',pinsTwo:'Bu parça iki farklı sırayla satılıyor (E-B-C ve C-B-E). Önce multimetreyle ölç.',app:'Komponent Depo',tagline:'Parçalarını say, bul, eksikleri gör',skip:'İçeriğe geç',parts:'Parçalar',projects:'Projeler',shop:'Alınacaklar',newPart:'Yeni parça',newProject:'Yeni proje',
 cmdPh:'Ara veya komut çalıştır…',searchPh:'Parça, kategori, konum veya not ara…',sortBy:'Sırala',view:'Görünüm',status:'Durum',
 allStock:'Tüm stoklar',st_ok:'Yeterli',st_low:'Az stok',st_out:'Tükendi',favs:'Favoriler',
 sort_new:'En yeni',sort_upd:'Son güncellenen',sort_az:'Ada göre A–Z',sort_qa:'Adet: azdan çoğa',sort_qd:'Adet: çoktan aza',sort_val:'Stok değeri (yüksek)',
@@ -841,7 +854,8 @@ shortcuts:'Kısayollar',kSearch:'ara',kCmd:'komutlar',kNew:'yeni',kEsc:'kapat',k
 demoProj:'Engelden kaçan robot',demoProjNote:'Arduino iki motoru sürer; ultrasonik sensör duvara çarpmadan durdurur.',
 c_cap:'Kapasitör',c_res:'Direnç',c_tr:'Transistör',c_ic:'Entegre (IC)',c_led:'LED / Ekran',c_sen:'Sensör',c_mod:'Modül / Kart',c_cab:'Kablo / Konnektör',c_pwr:'Güç',c_mot:'Motor / Röle',c_tool:'Alet / Ekipman',c_oth:'Diğer',
 d1:'ATmega328P tabanlı geliştirme kartı. 14 dijital I/O, 6 analog giriş, USB ile programlama.',d2:'WiFi + Bluetooth destekli çift çekirdekli mikrodenetleyici.',d3:'1/4W karbon film, %5 tolerans. Pull-up / pull-down için.',d4:'Dijital sıcaklık (-40~80°C) ve nem (%0-100) sensörü.',d5:'Standart 5mm kırmızı LED, 20mA.',d6:'Mesafe ölçer, 2–400 cm, 5V.',l1:'Raf 1',l2:'Çekmece A',l3:'Kutu 3',l4:'Çekmece B'},
-de:{pinsL:'Anschlüsse',pinsDip:'Von oben gesehen, Kerbe oben.',pinsTo92:'Flache, bedruckte Seite zu dir, Beine nach unten.',pinsTo:'Bedruckte Seite zu dir, Beine nach unten.',pinsNote:'Hersteller ändern manchmal die Reihenfolge. Sieh vor dem Einschalten im Datenblatt nach.',pinsTwo:'Dieses Teil gibt es mit zwei Reihenfolgen (E-B-C und C-B-E). Miss es zuerst mit einem Multimeter.',app:'Bauteil-Lager',tagline:'Teile zählen, finden und nachkaufen',skip:'Zum Inhalt springen',parts:'Teile',projects:'Projekte',shop:'Einkaufsliste',newPart:'Neues Teil',newProject:'Neues Projekt',
+de:{catT:'Teilekatalog',catS:'Katalog',catIn:'Wähle mit +, was du hast, und gib die Menge an. Name, Kategorie und Beschreibung werden ausgefüllt.',catPh:'Suche: ESP32, Temperatur, 10k…',catGo:'{n} Teile hinzufügen',catGo_1:'1 Teil hinzufügen',catNone:'Nicht im Katalog',catNoneD:'Du kannst es trotzdem über den Namen hinzufügen.',catDone:'{n} Teile zum Bestand hinzugefügt',catDone_1:'1 Teil zum Bestand hinzugefügt',catPick:'Aus dem Katalog wählen',catAdd:'{n} hinzufügen',catLess:'Eins weniger: {n}',catMore:'Eins mehr: {n}',
+pinsL:'Anschlüsse',pinsDip:'Von oben gesehen, Kerbe oben.',pinsTo92:'Flache, bedruckte Seite zu dir, Beine nach unten.',pinsTo:'Bedruckte Seite zu dir, Beine nach unten.',pinsNote:'Hersteller ändern manchmal die Reihenfolge. Sieh vor dem Einschalten im Datenblatt nach.',pinsTwo:'Dieses Teil gibt es mit zwei Reihenfolgen (E-B-C und C-B-E). Miss es zuerst mit einem Multimeter.',app:'Bauteil-Lager',tagline:'Teile zählen, finden und nachkaufen',skip:'Zum Inhalt springen',parts:'Teile',projects:'Projekte',shop:'Einkaufsliste',newPart:'Neues Teil',newProject:'Neues Projekt',
 cmdPh:'Suchen oder Befehl ausführen…',searchPh:'Teile, Kategorien, Orte, Notizen suchen…',sortBy:'Sortieren',view:'Ansicht',status:'Status',
 allStock:'Alle Bestände',st_ok:'Vorrätig',st_low:'Knapp',st_out:'Leer',favs:'Favoriten',
 sort_new:'Neueste',sort_upd:'Zuletzt geändert',sort_az:'Name A–Z',sort_qa:'Menge: aufsteigend',sort_qd:'Menge: absteigend',sort_val:'Lagerwert (hoch)',
@@ -1212,7 +1226,7 @@ function grid(anim){
   document.querySelectorAll('.seg [data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===view));
   if(!items.length){
     $('rcount').textContent='';
-    g.innerHTML=`<div class="empty">${ILL_VAULT}<h3>${t('emptyT')}</h3><p>${t('emptyD')}</p><div class="btns"><button class="btn pri" onclick="openForm()">${ic('plus')}${t('newPart')}</button><button class="btn" onclick="loadDemo()">${ic('sparkle')}${t('loadDemo')}</button></div></div>`;return;
+    g.innerHTML=`<div class="empty">${ILL_VAULT}<h3>${t('emptyT')}</h3><p>${t('emptyD')}</p><div class="btns"><button class="btn pri" onclick="openCatalog()">${ic('layers')}${t('catPick')}</button><button class="btn" onclick="openForm()">${ic('plus')}${t('newPart')}</button><button class="btn" onclick="loadDemo()">${ic('sparkle')}${t('loadDemo')}</button></div></div>`;return;
   }
   const f=filtered(),q=curQ(),raw=$('q').value.trim();
   $('rcount').textContent=f.length&&f.length!==items.length?t('showing',{n:f.length,m:items.length}):'';
@@ -2446,6 +2460,47 @@ function catFind(q,cat){
     const text=trNorm([...c.names,...CTYPE[c.type],c.spec,c.pkg].join(' ').replace(/²/g,'2').replace(/₂/g,'2')),f=flat(text);return ws.every(w=>text.includes(w)||f.includes(w))});
 }
 
+let CT={q:'',cat:'',pick:new Map()};
+function openCatalog(q=''){
+  CT={q,cat:'',pick:new Map()};
+  showSheet({kind:'catalog',wide:true,title:`${ic('layers')}<span>${t('catT')}</span>`,
+   body:`<p class="muted">${t('catIn')}</p>
+   <div class="search ctq"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><input id="ctQ" type="search" value="${esc(q)}" placeholder="${t('catPh')}" aria-label="${t('catPh')}" oninput="CT.q=this.value;ctList()" autocomplete="off" enterkeyhint="search"></div>
+   <div class="cats ctc" id="ctCats"></div><div id="ctList"></div>`,
+   foot:`<span class="sp"></span><button class="btn" onclick="closeSheet()">${t('cancel')}</button><button class="btn pri" id="ctGo" onclick="applyCatalog()">${ic('plus')}<span></span></button>`});
+  ctList();ctFoot();
+  setTimeout(()=>{if(SH.kind==='catalog'&&!matchMedia('(pointer:coarse)').matches)$('ctQ')?.focus()},80);
+}
+function ctCat(k){CT.cat=CT.cat===k?'':k;ctList();$('ctCats').querySelector(`[data-c="${k}"]`)?.focus()}
+function ctList(){
+  const hit=catFind(CT.q),cnt={};hit.forEach(c=>cnt[c.cat]=(cnt[c.cat]||0)+1);if(CT.cat&&!cnt[CT.cat])CT.cat='';
+  $('ctCats').innerHTML=Object.keys(CATS).filter(k=>cnt[k]).map(k=>`<button class="chip" data-c="${k}" aria-pressed="${k===CT.cat}" style="--c:${ci(k)[1]}" onclick="ctCat('${k}')"><i class="sw"></i>${esc(cn(k))}<small>${cnt[k]}</small></button>`).join('');
+  const L=hit.filter(c=>!CT.cat||c.cat===CT.cat);
+  $('ctList').innerHTML=L.length?L.map((c,k)=>(k&&L[k-1].cat===c.cat?'':`<div class="sec">${ic(ci(c.cat)[0])}${esc(cn(c.cat))}</div>`)+`<div class="ctr${CT.pick.has(c.id)?' on':''}" style="--c:${ci(c.cat)[1]}" data-c="${c.id}">${ctRow(c)}</div>`).join(''):
+    `<div class="bom-empty"><b>${t('catNone')}</b><br>${t('catNoneD')}${CT.q.trim()?`<br><button class="btn sm" style="margin-top:12px" data-pre="${esc(CT.q.trim())}" onclick="openForm(null,this.dataset.pre)">${ic('plus')}${t('addQ',{q:esc(CT.q.trim())})}</button>`:''}</div>`;
+}
+function ctRow(c){
+  const n=CT.pick.get(c.id)||0,own=catOwned(c),nm=esc(catName(c));
+  return `<div class="bn"><b>${nm}</b><small>${esc(catDesc(c))}</small></div>${own?`<span class="cth"><i class="led ${stock(own)}"></i>${t('have',{n:num(own.qty)})}</span>`:''}`+
+   (n?`<div class="q"><button class="qb" onclick="ctQty(${c.id},-1)" aria-label="${t('catLess',{n:nm})}">${ic('minus')}</button><input class="qn" type="number" min="0" inputmode="numeric" value="${n}" aria-label="${t('qty')}: ${nm}" onfocus="this.select()" onchange="ctQty(${c.id},0,this.value)"><button class="qb" onclick="ctQty(${c.id},1)" aria-label="${t('catMore',{n:nm})}">${ic('plus')}</button></div>`:
+   `<button class="btn sm cta" onclick="ctQty(${c.id},1)" aria-label="${t('catAdd',{n:nm})}">${ic('plus')}</button>`);
+}
+function ctQty(id,d,v){
+  const n=clamp(v!=null?parseInt(v)||0:(CT.pick.get(id)||0)+d,0,99999);n?CT.pick.set(id,n):CT.pick.delete(id);
+  const el=document.querySelector(`.ctr[data-c="${id}"]`);if(el){el.innerHTML=ctRow(CATALOG[id]);el.classList.toggle('on',!!n);if(v==null)(d<0&&n?el.querySelector('.qb'):el.querySelector('.qb:last-child')||el.querySelector('.cta'))?.focus()}
+  ctFoot();
+}
+function ctFoot(){const n=CT.pick.size;$('ctGo').disabled=!n;$('ctGo').lastElementChild.textContent=t('catGo',{n:num(n)},n)}
+/** A new vault part from a catalogue entry. */
+function catItem(c,id,qty){const now=Date.now();return migrate({id,name:catName(c),cat:c.cat,qty,low:0,pkg:c.pkg,desc:catDesc(c),upd:now,hist:qty?[{t:now,d:qty,q:qty}]:[]},0)}
+function applyCatalog(){
+  const bak=JSON.stringify(items),n=CT.pick.size;if(!n)return;let id=Math.max(Date.now(),...items.map(i=>i.id+1));
+  for(const[k,q]of CT.pick){const c=CATALOG[k],own=catOwned(c);if(own)applyQty(own,own.qty+q);else items.push(catItem(c,id++,q))}
+  if(!save())return;askPersist();closeSheet();setTab('parts');render(true);
+  toast(t('catDone',{n:num(n)},n),t('undo'),()=>{items=JSON.parse(bak);save();render(true);toast(t('restored'))});
+  autoFill();
+}
+
 /* ===================== Projeye liste yapıştırma =====================
    Lists as people write them ("3x 10k resistor", "- Servo: 2 adet") and as KiCad, EasyEDA and JLCPCB export them. */
 const UNIT='(?:[kmgµunp]?(?:Ω|ohm|v|a|w|f|h|hz|ah|b)|[kmr]|volt|amp|watt|mm|cm|inch|inç|"|pin|bit|bits|way|segment|seg|digit|channel|kanal|kanallı|haneli|li|lı|lu|lü|yollu|fach|polig|stellig)(?![a-zçğıöşü])';
@@ -2582,6 +2637,7 @@ function palCommands(){
   const setF=f=>()=>{setTab('parts');$('stf').value=f;grid(true);stats()};
   return [
     {ic:'plus',l:t('newPart'),k:'N',run:()=>openForm()},
+    {ic:'layers',l:t('catT'),run:()=>openCatalog()},
     {ic:'qr',l:t('scanT'),run:openScan},
     {ic:'pin',l:t('locs'),run:openLocs},
     {ic:'folder',l:t('newProject'),run:newProject},

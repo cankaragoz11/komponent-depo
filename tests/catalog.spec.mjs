@@ -60,3 +60,32 @@ test('the catalogue is searched in every language', async ({ page }) => {
   expect(await find('esp32 cam')).toEqual(['ESP32-CAM']);
   expect(await find('zzz')).toEqual([]);
 });
+
+test('chosen parts go into stock, owned ones are topped up, and undo takes it back', async ({ page }) => {
+  const clean = trackErrors(page);
+  await open(page);
+  await stock(page, [{ id: 1, name: 'HC-SR04', cat: 'sen', qty: 2, loc: 'Box 1' }]);
+  await page.click('#catBtn');
+  await expect(page.locator('#ctGo')).toBeDisabled();
+  await page.fill('#ctQ', 'hc-sr04');
+  await expect(page.locator('.ctr')).toContainText('2 in stock');
+  await page.click('.cta'); await page.click('.ctr .qb:last-child');
+  await page.fill('#ctQ', 'servo sg90'); await page.click('.cta');
+  await page.locator('.ctr .qn').fill('5'); await page.locator('.ctr .qn').press('Tab');
+  await expect(page.locator('#ctGo')).toHaveText('Add 2 parts');
+  await page.click('#ctGo');
+  const now = () => page.evaluate(() => items.map((i) => [i.name, i.cat, i.qty, i.loc]));
+  expect(await now()).toEqual([['HC-SR04', 'sen', 4, 'Box 1'], ['SG90 servo', 'mot', 5, '']]);
+  await page.click('.toast button');
+  expect(await now()).toEqual([['HC-SR04', 'sen', 2, 'Box 1']]);
+  clean();
+});
+
+test('a part that is not in the catalogue can be added by hand from there', async ({ page }) => {
+  await open(page);
+  await page.click('#catBtn');
+  await page.fill('#ctQ', 'flux capacitor 88');
+  await expect(page.locator('#ctList')).toContainText('Not in the catalogue');
+  await page.click('#ctList button');
+  await expect(page.locator('#f_name')).toHaveValue('flux capacitor 88');
+});

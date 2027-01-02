@@ -117,3 +117,9 @@ test('22k and 2.2k are different parts', async ({ page }) => {
   expect(await lines(page, '22k resistor\n2.2k resistor\n2,2k resistor')).toEqual([['22k resistor', 1, 91], ['2.2k resistor', 2, 90]]);
   expect(await page.evaluate(() => { items = items.filter((i) => i.id !== 91); return findPart('', '22k resistor') ?? null; })).toBeNull();
 });
+
+test('a part number never matches a longer one, and a potentiometer is no resistor', async ({ page }) => {
+  await open(page);
+  await page.evaluate(() => { items.push(migrate({ id: 92, name: '10k potentiometer', cat: 'res', qty: 900 }), migrate({ id: 93, name: 'Arduino Nano V3 2 pcs', cat: 'mod', qty: 1 })); });
+  expect(await lines(page, 'LM35\nLM358\n10k resistor\n10k pot\nArduino Nano V3')).toEqual([['LM35', 1, 0], ['LM358', 1, 10], ['10k resistor', 1, 1], ['10k pot', 1, 92], ['Arduino Nano V3', 1, 93]]);
+});

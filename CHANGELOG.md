@@ -6,6 +6,7 @@ All notable changes to Komponent Depo. Dates are YYYY-MM-DD.
 
 ### Fixed
 - A 22k resistor was taken for a 2.2k one (and 47k for 4.7k) when an order or a parts list was imported, because the decimal point was ignored.
+- A line of a parts list no longer matches a longer part number (LM35 was taken for LM358), and a 10k potentiometer no longer stands in for a 10k resistor.
 
 ## [2.5.1] - 2026-12-29
 

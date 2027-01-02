@@ -902,7 +902,7 @@ const CURS={TRY:'₺',USD:'$',EUR:'€',GBP:'£'};
 const CATS={cap:['c-cap','#5fb3c9'],res:['c-res','#c9955f'],tr:['c-tr','#d16d7a'],ic:['c-ic','#9a86d6'],led:['c-led','#d6c35f'],sen:['c-sen','#5fbf93'],mod:['c-mod','#6f95d9'],cab:['c-cab','#8d97a8'],pwr:['c-pwr','#93b65c'],mot:['c-mot','#c07bc4'],tool:['c-tool','#d08a5a'],oth:['c-oth','#9a948d']};
 const OLDCAT={'Kapasitör':'cap','Resistor':'res','Transistor':'tr','Entegre (IC)':'ic','LED / Ekran':'led','Sensör':'sen','Modül':'mod','Kablo / Konnektör':'cab','Güç':'pwr','Alet / Ekipman':'tool','Diğer':'oth'};
 const GUESS=[
- [/resist|direnç|widerstand|\bohm|Ω|potans|potent|trimpot/i,'res'],
+ [/resist|direnç|widerstand|\bohm|Ω|potans|potent|trimpot|\bpot\b/i,'res'],
  [/^\s*\d+(?:[.,]\d+)?\s*[rkm]\d*\s*(?:Ω|ohm)?\s*$/i,'res'],
  [/^\s*\d+[pnuµ]\d\s*$/i,'cap'],
  [/capac|kapasit|konden|\d\s?(µ|u|n|p)f\b|elektrolit/i,'cap'],
@@ -2263,15 +2263,18 @@ function bomTable(text){
 }
 const FILLER=new Set('a an the of for with and or ve ile veya icin und mit oder fur optional opsiyonel adet board module modul modulu sensor sensoru resistor direnc widerstand capacitor kapasitor kondansator kondensator devkit kit rev r1 r2 r3 r4 v1 v2 v3 v4'.split(' '));
 const isUnit=w=>new RegExp(`^\\d+(${UNIT})?$`,'i').test(w);
+const isPot=n=>/potan|poten|trimpot|trimmer|\bpot\b/i.test(n);
+/* LM35 is in "LM35DZ" but not in "LM358". */
+const hasCode=(name,c)=>new RegExp([...c].join(' ?')+(/\d$/.test(c)?'(?!\\d)':'')).test(wordsOf(name).join(' '))||new RegExp(c+(/\d$/.test(c)?'(?!\\d)':'')).test(flat(name));
 /* The part in the vault a line means. A value has to be equal: a 1k resistor never stands in for a 10k one. */
 function bomMatch(l){
   const exact=findPart(l.sku,l.alt)||findPart('',l.name);if(exact)return exact;
   const cat=l.cat||guess(l.name),v=(cat==='res'||cat==='cap')&&(readValue(l.name,cat)||(cat==='cap'&&readValue(l.name+'F',cat))||(cat==='res'&&/^\d+([.,]\d+)?$/.test(l.name)&&{v:nf(l.name)}));
-  if(v)return items.filter(i=>i.cat===cat&&Math.abs((readValue(i.name,cat)?.v||0)/v.v-1)<1e-3).sort((a,b)=>b.qty-a.qty)[0]||null;
+  if(v)return items.filter(i=>i.cat===cat&&isPot(i.name)===isPot(l.name)&&Math.abs((readValue(i.name,cat)?.v||0)/v.v-1)<1e-3).sort((a,b)=>b.qty-a.qty)[0]||null;
   const stem=w=>w.length>3&&/[^s]s$/.test(w)?w.slice(0,-1):w,words=s=>[...new Set(wordsOf(s).map(stem))],q=words(l.name),code=q.filter(w=>/\d/.test(w)&&/[a-z]/.test(w)&&!isUnit(w));
   let best=null,top=0;
   for(const i of items){
-    const w=words(i.name),f=flat(i.name);if(!code.every(c=>f.includes(c))||l.cat&&i.cat!==l.cat&&i.cat!=='oth')continue;
+    const w=words(i.name),f=flat(i.name);if(!code.every(c=>hasCode(i.name,c))||l.cat&&i.cat!==l.cat&&i.cat!=='oth')continue;
     const main=q.filter(x=>!FILLER.has(x)&&(code.length?!isUnit(x):1)),own=w.filter(x=>!FILLER.has(x)),both=own.filter(x=>q.includes(x)).length;
     if(!both&&!code.length)continue;
     const all=main.length&&main.every(x=>w.includes(x)||f.includes(x)&&x.length>3),known=own.length&&both===own.length&&(code.length||own.length>1||main.length<=2);

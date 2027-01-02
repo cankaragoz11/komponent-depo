@@ -425,6 +425,28 @@ mark{background:rgba(242,169,59,.28);color:inherit;border-radius:3px;padding:0 1
 .cam[hidden]{display:none}
 .cam video{width:100%;height:100%;object-fit:cover;display:block}
 .cam i{position:absolute;inset:18% 26%;border:2px solid #fff;border-radius:12px;box-shadow:0 0 0 999px rgb(0 0 0/.35)}
+.wzq{font-size:16px;font-weight:650;letter-spacing:-.01em;margin-bottom:12px;overflow-wrap:anywhere}
+.wzn{margin-top:8px;white-space:pre-line;overflow-wrap:anywhere}
+.wzl{display:grid;gap:10px}
+.wzo{display:flex;align-items:center;gap:14px;width:100%;padding:16px;border:1px solid var(--line2);border-radius:var(--r-lg);background:var(--s1);text-align:left;cursor:pointer;touch-action:manipulation;transition:background-color .15s ease,border-color .15s ease,transform .1s var(--ease-out)}
+.wzo:active{transform:scale(.99)}
+.wzo>span:nth-child(2){flex:1;min-width:0}
+.wzo b{display:block;font-size:14.5px;font-weight:600}
+.wzo small{display:block;font-size:12.5px;color:var(--tx2);margin-top:2px}
+.wzo>svg{color:var(--tx3)}
+.wzi{width:38px;height:38px;border-radius:var(--r);display:grid;place-items:center;background:var(--acc-soft);color:var(--acc-tx);flex:none}
+.wzs{list-style:none;display:flex;gap:8px;margin-bottom:20px}
+.wzs li{flex:1;display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:550;color:var(--tx3);padding-bottom:10px;border-bottom:2px solid var(--line2)}
+.wzs li.on{color:var(--tx);border-color:var(--acc)}
+.wzs li.ok{color:var(--tx2);border-color:var(--ok)}
+.wzs i{font-style:normal;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11.5px;font-weight:650;background:var(--s3);flex:none}
+.wzs li.on i{background:var(--acc);color:var(--acc-ink)}
+.wzs i svg.i{width:12px;height:12px;stroke-width:2.6}
+.wzs li.ok i{background:var(--ok);color:#06140d}
+#wzL .sec{margin:18px 0 2px}
+.wzr{display:flex;gap:10px;align-items:center;padding:11px 13px;border-radius:var(--r);background:var(--s2);font-weight:550;font-size:13.5px;margin:14px 0 12px}
+.wzr svg{color:var(--low)}
+.wzr.ok svg{color:var(--ok)}
 .ideabar{width:100%;display:flex;align-items:center;gap:10px;padding:12px 14px;margin-bottom:14px;border:1px solid var(--acc-line);border-radius:var(--r-lg);background:var(--acc-soft);color:var(--tx);font-weight:600;font-size:14px;text-align:left;cursor:pointer;touch-action:manipulation;transition:transform .1s var(--ease-out),border-color .15s ease}
 .ideabar span{flex:1}
 .ideabar svg{color:var(--acc-tx)}
@@ -558,6 +580,7 @@ body.bulking .toast{bottom:calc(76px + env(safe-area-inset-bottom))}
   .ia .ibtn:hover{color:var(--tx)}
   .ia .ibtn.del:hover{color:var(--out);background:color-mix(in srgb,var(--out) 12%,transparent)}
   .qb:hover,.qb2:hover{background:var(--s2);color:var(--tx)}
+  .wzo:hover{border-color:var(--line3);background:var(--s2)}
   .pcard:hover{border-color:var(--line3);background:var(--s2)}
   .th:hover{border-color:var(--line3)}
   .picker button:hover,.pal-it:hover{background:var(--s2)}
@@ -775,7 +798,8 @@ button,a,.chip,.tab,.seg button{-webkit-touch-callout:none}
 <script>
 /* ===================== Diller ===================== */
 const I18N={
-en:{ideaT:'Project ideas',ideaIn:'Sorted by what is in your vault: the ones you can build right now come first.',ideaNow:'You can build {n} projects with your parts',ideaNow_1:'You can build 1 project with your parts',ideaNone:'See what you can build with your parts',ideaOnly:'Only what I can build now',ideaZero:'Nothing is complete yet. Turn off the filter to see what is closest.',ideaReady:'Ready to build',ideaMiss:'{n} parts missing',ideaMiss_1:'1 part missing',ideaGo:'Start this project',ideaWire:'Wiring',ideaCopy:'Copy wiring',ideaNote:'You also need a breadboard and jumper wires. SW is a push button, M a motor.',ideaDone:'“{n}” is in your projects',ideaBack:'All ideas',lv1:'Easy',lv2:'Medium',lv3:'Hard',orPart:'or',
+en:{wzT:'New project',wzS1:'Name',wzS2:'Parts',wzS3:'Check',wzHow:'How do you want to start?',wzIdea:'Pick a ready idea',wzIdeaD:'24 builds with parts and wiring, sorted by what you have',wzOwn:'Plan my own',wzOwnD:'Name it, choose the parts, see what is missing',wzList:'I have a parts list',wzListD:'Paste it or open a file, and it is matched with your stock',wzNameQ:'What are you going to build?',wzNoteQ:'What should it do? (optional)',wzPartsQ:'Which parts does it need?',wzFind:'Search your vault and the catalogue',wzMine:'From your vault',wzCat:'From the catalogue, not in your vault',wzPicked:'Chosen',wzMore:'Type to find more parts.',wzNone:'No part with this name',wzNew:'Use “{q}” as a new part',wzAll:'You have everything. You can start building.',wzMissing:'{n} parts are missing. They go on your shopping list.',wzMissing_1:'1 part is missing. It goes on your shopping list.',wzEmpty:'No parts chosen yet. You can add them later too.',wzBack:'Back',wzNext:'Next',wzDone:'Create project',wzStep:'Step {a} of {b}',
+ideaT:'Project ideas',ideaIn:'Sorted by what is in your vault: the ones you can build right now come first.',ideaNow:'You can build {n} projects with your parts',ideaNow_1:'You can build 1 project with your parts',ideaNone:'See what you can build with your parts',ideaOnly:'Only what I can build now',ideaZero:'Nothing is complete yet. Turn off the filter to see what is closest.',ideaReady:'Ready to build',ideaMiss:'{n} parts missing',ideaMiss_1:'1 part missing',ideaGo:'Start this project',ideaWire:'Wiring',ideaCopy:'Copy wiring',ideaNote:'You also need a breadboard and jumper wires. SW is a push button, M a motor.',ideaDone:'“{n}” is in your projects',ideaBack:'All ideas',lv1:'Easy',lv2:'Medium',lv3:'Hard',orPart:'or',
 catT:'Part catalogue',catS:'Catalogue',catIn:'Choose what you have with + and set how many. Name, category and description are filled in for you.',catPh:'Search: ESP32, temperature, 10k…',catGo:'Add {n} parts',catGo_1:'Add 1 part',catNone:'Not in the catalogue',catNoneD:'You can still add it by typing its name.',catDone:'{n} parts added to stock',catDone_1:'1 part added to stock',catPick:'Pick from the catalogue',catAdd:'Add {n}',catLess:'One fewer: {n}',catMore:'One more: {n}',
 pinsL:'Pins',pinsDip:'Seen from above, notch at the top.',pinsTo92:'Flat, printed side facing you, legs down.',pinsTo:'Printed side facing you, legs down.',pinsNote:'Makers sometimes change the order, so check the datasheet before you connect power.',pinsTwo:'This part is sold with two different orders (E-B-C and C-B-E). Test yours with a multimeter first.',app:'Component Vault',tagline:'Count, find and restock your parts',skip:'Skip to content',parts:'Parts',projects:'Projects',shop:'Shopping list',newPart:'New part',newProject:'New project',
 cmdPh:'Search or run a command…',searchPh:'Search parts, categories, locations, notes…',sortBy:'Sort',view:'View',status:'Status',
@@ -829,7 +853,8 @@ shortcuts:'Shortcuts',kSearch:'search',kCmd:'commands',kNew:'new',kEsc:'close',k
 demoProj:'Obstacle-avoiding robot',demoProjNote:'Arduino drives two motors; the ultrasonic sensor stops it before walls.',
 c_cap:'Capacitor',c_res:'Resistor',c_tr:'Transistor',c_ic:'IC / Chip',c_led:'LED / Display',c_sen:'Sensor',c_mod:'Module / Board',c_cab:'Cable / Connector',c_pwr:'Power',c_mot:'Motor / Relay',c_tool:'Tool / Equipment',c_oth:'Other',
 d1:'ATmega328P development board. 14 digital I/O, 6 analog inputs, USB programming.',d2:'Dual-core microcontroller with WiFi + Bluetooth.',d3:'1/4W carbon film, 5% tolerance. For pull-up / pull-down.',d4:'Digital temperature (-40~80°C) and humidity (0-100%) sensor.',d5:'Standard 5mm red LED, 20mA.',d6:'Distance sensor, 2–400 cm, 5V.',l1:'Shelf 1',l2:'Drawer A',l3:'Box 3',l4:'Drawer B'},
-tr:{ideaT:'Proje fikirleri',ideaIn:'Depondaki parçalara göre sıralı: hemen yapabileceklerin en üstte.',ideaNow:'Parçalarınla {n} proje yapabilirsin',ideaNow_1:'Parçalarınla 1 proje yapabilirsin',ideaNone:'Parçalarınla ne yapabileceğine bak',ideaOnly:'Sadece şimdi yapabileceklerim',ideaZero:'Henüz tamamı olan yok. En yakın olanları görmek için filtreyi kapat.',ideaReady:'Yapmaya hazır',ideaMiss:'{n} parça eksik',ideaMiss_1:'1 parça eksik',ideaGo:'Bu projeye başla',ideaWire:'Bağlantılar',ideaCopy:'Bağlantıları kopyala',ideaNote:'Ayrıca breadboard ve jumper kablo gerekir. SW buton, M motor demek.',ideaDone:'“{n}” projelerine eklendi',ideaBack:'Tüm fikirler',lv1:'Kolay',lv2:'Orta',lv3:'Zor',orPart:'veya',
+tr:{wzT:'Yeni proje',wzS1:'Ad',wzS2:'Parçalar',wzS3:'Kontrol',wzHow:'Nasıl başlamak istersin?',wzIdea:'Hazır fikir seç',wzIdeaD:'Parçaları ve bağlantılarıyla 24 proje, elindekilere göre sıralı',wzOwn:'Kendim planlayayım',wzOwnD:'Adını yaz, parçaları seç, eksikleri gör',wzList:'Parça listem var',wzListD:'Yapıştır ya da dosya aç, stoğunla eşleştirilsin',wzNameQ:'Ne yapacaksın?',wzNoteQ:'Ne işe yarayacak? (isteğe bağlı)',wzPartsQ:'Hangi parçalar gerekiyor?',wzFind:'Depoda ve katalogda ara',wzMine:'Depondan',wzCat:'Katalogdan, depoda yok',wzPicked:'Seçilenler',wzMore:'Daha fazla parça için yaz.',wzNone:'Bu adda parça yok',wzNew:'“{q}” adıyla yeni parça kullan',wzAll:'Her şey elinde. Yapmaya başlayabilirsin.',wzMissing:'{n} parça eksik. Alınacaklar listene eklenecek.',wzMissing_1:'1 parça eksik. Alınacaklar listene eklenecek.',wzEmpty:'Henüz parça seçmedin. Sonra da ekleyebilirsin.',wzBack:'Geri',wzNext:'İleri',wzDone:'Projeyi oluştur',wzStep:'Adım {a} / {b}',
+ideaT:'Proje fikirleri',ideaIn:'Depondaki parçalara göre sıralı: hemen yapabileceklerin en üstte.',ideaNow:'Parçalarınla {n} proje yapabilirsin',ideaNow_1:'Parçalarınla 1 proje yapabilirsin',ideaNone:'Parçalarınla ne yapabileceğine bak',ideaOnly:'Sadece şimdi yapabileceklerim',ideaZero:'Henüz tamamı olan yok. En yakın olanları görmek için filtreyi kapat.',ideaReady:'Yapmaya hazır',ideaMiss:'{n} parça eksik',ideaMiss_1:'1 parça eksik',ideaGo:'Bu projeye başla',ideaWire:'Bağlantılar',ideaCopy:'Bağlantıları kopyala',ideaNote:'Ayrıca breadboard ve jumper kablo gerekir. SW buton, M motor demek.',ideaDone:'“{n}” projelerine eklendi',ideaBack:'Tüm fikirler',lv1:'Kolay',lv2:'Orta',lv3:'Zor',orPart:'veya',
 catT:'Parça kataloğu',catS:'Katalog',catIn:'Elinde olanları + ile seç, kaç tane olduğunu yaz. Ad, kategori ve açıklama kendiliğinden dolar.',catPh:'Ara: ESP32, sıcaklık, 10k…',catGo:'{n} parçayı ekle',catGo_1:'1 parçayı ekle',catNone:'Katalogda yok',catNoneD:'Adını yazarak yine de ekleyebilirsin.',catDone:'{n} parça stoğa eklendi',catDone_1:'1 parça stoğa eklendi',catPick:'Katalogdan seç',catAdd:'{n} ekle',catLess:'Bir azalt: {n}',catMore:'Bir artır: {n}',
 pinsL:'Bacaklar',pinsDip:'Üstten görünüş, çentik yukarıda.',pinsTo92:'Yazılı düz yüzü sana bakıyor, bacaklar aşağıda.',pinsTo:'Yazılı yüzü sana bakıyor, bacaklar aşağıda.',pinsNote:'Üreticiler bazen sırayı değiştirir; güç vermeden önce datasheet\'e bak.',pinsTwo:'Bu parça iki farklı sırayla satılıyor (E-B-C ve C-B-E). Önce multimetreyle ölç.',app:'Komponent Depo',tagline:'Parçalarını say, bul, eksikleri gör',skip:'İçeriğe geç',parts:'Parçalar',projects:'Projeler',shop:'Alınacaklar',newPart:'Yeni parça',newProject:'Yeni proje',
 cmdPh:'Ara veya komut çalıştır…',searchPh:'Parça, kategori, konum veya not ara…',sortBy:'Sırala',view:'Görünüm',status:'Durum',
@@ -883,7 +908,8 @@ shortcuts:'Kısayollar',kSearch:'ara',kCmd:'komutlar',kNew:'yeni',kEsc:'kapat',k
 demoProj:'Engelden kaçan robot',demoProjNote:'Arduino iki motoru sürer; ultrasonik sensör duvara çarpmadan durdurur.',
 c_cap:'Kapasitör',c_res:'Direnç',c_tr:'Transistör',c_ic:'Entegre (IC)',c_led:'LED / Ekran',c_sen:'Sensör',c_mod:'Modül / Kart',c_cab:'Kablo / Konnektör',c_pwr:'Güç',c_mot:'Motor / Röle',c_tool:'Alet / Ekipman',c_oth:'Diğer',
 d1:'ATmega328P tabanlı geliştirme kartı. 14 dijital I/O, 6 analog giriş, USB ile programlama.',d2:'WiFi + Bluetooth destekli çift çekirdekli mikrodenetleyici.',d3:'1/4W karbon film, %5 tolerans. Pull-up / pull-down için.',d4:'Dijital sıcaklık (-40~80°C) ve nem (%0-100) sensörü.',d5:'Standart 5mm kırmızı LED, 20mA.',d6:'Mesafe ölçer, 2–400 cm, 5V.',l1:'Raf 1',l2:'Çekmece A',l3:'Kutu 3',l4:'Çekmece B'},
-de:{ideaT:'Projektideen',ideaIn:'Sortiert nach deinem Bestand: Was du sofort bauen kannst, steht oben.',ideaNow:'Mit deinen Teilen kannst du {n} Projekte bauen',ideaNow_1:'Mit deinen Teilen kannst du 1 Projekt bauen',ideaNone:'Sieh, was du mit deinen Teilen bauen kannst',ideaOnly:'Nur was ich jetzt bauen kann',ideaZero:'Noch ist nichts vollständig. Schalte den Filter aus, um die nächsten zu sehen.',ideaReady:'Kann gebaut werden',ideaMiss:'{n} Teile fehlen',ideaMiss_1:'1 Teil fehlt',ideaGo:'Dieses Projekt starten',ideaWire:'Verdrahtung',ideaCopy:'Verdrahtung kopieren',ideaNote:'Du brauchst außerdem eine Steckplatine und Steckbrücken. SW ist ein Taster, M ein Motor.',ideaDone:'„{n}“ ist in deinen Projekten',ideaBack:'Alle Ideen',lv1:'Leicht',lv2:'Mittel',lv3:'Schwer',orPart:'oder',
+de:{wzT:'Neues Projekt',wzS1:'Name',wzS2:'Teile',wzS3:'Prüfen',wzHow:'Wie möchtest du anfangen?',wzIdea:'Eine fertige Idee wählen',wzIdeaD:'24 Aufbauten mit Teilen und Verdrahtung, sortiert nach deinem Bestand',wzOwn:'Selbst planen',wzOwnD:'Namen geben, Teile wählen, sehen was fehlt',wzList:'Ich habe eine Teileliste',wzListD:'Einfügen oder Datei öffnen, sie wird mit dem Bestand abgeglichen',wzNameQ:'Was möchtest du bauen?',wzNoteQ:'Was soll es können? (optional)',wzPartsQ:'Welche Teile braucht es?',wzFind:'Lager und Katalog durchsuchen',wzMine:'Aus deinem Lager',wzCat:'Aus dem Katalog, nicht im Lager',wzPicked:'Gewählt',wzMore:'Tippe, um mehr Teile zu finden.',wzNone:'Kein Teil mit diesem Namen',wzNew:'„{q}“ als neues Teil verwenden',wzAll:'Du hast alles. Du kannst loslegen.',wzMissing:'{n} Teile fehlen. Sie kommen auf deine Einkaufsliste.',wzMissing_1:'1 Teil fehlt. Es kommt auf deine Einkaufsliste.',wzEmpty:'Noch keine Teile gewählt. Das geht auch später.',wzBack:'Zurück',wzNext:'Weiter',wzDone:'Projekt anlegen',wzStep:'Schritt {a} von {b}',
+ideaT:'Projektideen',ideaIn:'Sortiert nach deinem Bestand: Was du sofort bauen kannst, steht oben.',ideaNow:'Mit deinen Teilen kannst du {n} Projekte bauen',ideaNow_1:'Mit deinen Teilen kannst du 1 Projekt bauen',ideaNone:'Sieh, was du mit deinen Teilen bauen kannst',ideaOnly:'Nur was ich jetzt bauen kann',ideaZero:'Noch ist nichts vollständig. Schalte den Filter aus, um die nächsten zu sehen.',ideaReady:'Kann gebaut werden',ideaMiss:'{n} Teile fehlen',ideaMiss_1:'1 Teil fehlt',ideaGo:'Dieses Projekt starten',ideaWire:'Verdrahtung',ideaCopy:'Verdrahtung kopieren',ideaNote:'Du brauchst außerdem eine Steckplatine und Steckbrücken. SW ist ein Taster, M ein Motor.',ideaDone:'„{n}“ ist in deinen Projekten',ideaBack:'Alle Ideen',lv1:'Leicht',lv2:'Mittel',lv3:'Schwer',orPart:'oder',
 catT:'Teilekatalog',catS:'Katalog',catIn:'Wähle mit +, was du hast, und gib die Menge an. Name, Kategorie und Beschreibung werden ausgefüllt.',catPh:'Suche: ESP32, Temperatur, 10k…',catGo:'{n} Teile hinzufügen',catGo_1:'1 Teil hinzufügen',catNone:'Nicht im Katalog',catNoneD:'Du kannst es trotzdem über den Namen hinzufügen.',catDone:'{n} Teile zum Bestand hinzugefügt',catDone_1:'1 Teil zum Bestand hinzugefügt',catPick:'Aus dem Katalog wählen',catAdd:'{n} hinzufügen',catLess:'Eins weniger: {n}',catMore:'Eins mehr: {n}',
 pinsL:'Anschlüsse',pinsDip:'Von oben gesehen, Kerbe oben.',pinsTo92:'Flache, bedruckte Seite zu dir, Beine nach unten.',pinsTo:'Bedruckte Seite zu dir, Beine nach unten.',pinsNote:'Hersteller ändern manchmal die Reihenfolge. Sieh vor dem Einschalten im Datenblatt nach.',pinsTwo:'Dieses Teil gibt es mit zwei Reihenfolgen (E-B-C und C-B-E). Miss es zuerst mit einem Multimeter.',app:'Bauteil-Lager',tagline:'Teile zählen, finden und nachkaufen',skip:'Zum Inhalt springen',parts:'Teile',projects:'Projekte',shop:'Einkaufsliste',newPart:'Neues Teil',newProject:'Neues Projekt',
 cmdPh:'Suchen oder Befehl ausführen…',searchPh:'Teile, Kategorien, Orte, Notizen suchen…',sortBy:'Sortieren',view:'Ansicht',status:'Status',
@@ -1214,7 +1240,7 @@ function setTab(tb){
 }
 function tabInd(){const b=document.querySelector('.tab[aria-selected=true]'),w=$('tabInd');if(!b||!w)return;w.style.setProperty('--x',b.offsetLeft+'px');w.style.setProperty('--w',b.offsetWidth)}
 addEventListener('resize',()=>requestAnimationFrame(tabInd));
-function newThing(){tab==='projects'?newProject():openForm()}
+function newThing(){tab==='projects'?openStart():openForm()}
 
 /* ===================== Parça görünümü ===================== */
 function render(anim){stats();chips();grid(anim);counts()}
@@ -1389,6 +1415,8 @@ function showSheet({title,body,foot='',kind,id=0,wide=false}){
   if(!was){void s.offsetWidth;s.classList.add('open');$('scrim').classList.add('open')}
   if(!s.contains(document.activeElement))s.focus({preventScroll:true});
 }
+/* Puts the cursor in the first field once the sheet is open, unless the user is already in another one. On phones only when asked, the keyboard would cover the sheet. */
+function focusSoon(id,touch){setTimeout(()=>{const el=$(id);if(el&&!document.activeElement?.matches('#sheet input,#sheet textarea,#sheet select')&&(touch||!matchMedia('(pointer:coarse)').matches))el.focus()},80)}
 function closeSheet(){
   const s=$('sheet');if(!s.classList.contains('open'))return;
   stopCam();s.classList.remove('open');$('scrim').classList.remove('open');SH={kind:'',id:0};document.body.classList.remove('sheet-open');
@@ -1882,7 +1910,7 @@ function openForm(id,pre){
   bindCrop();drawCrop();
   if(F.img&&!F.img.startsWith('data:'))$('f_img').value=F.img;
   if(d.name){onName(true)}
-  setTimeout(()=>{if(SH.kind==='form'&&!matchMedia('(pointer:coarse)').matches)$('f_name')?.focus()},80);
+  focusSoon('f_name');
 }
 function onName(init){
   const v=$('f_name').value.trim();
@@ -2202,11 +2230,11 @@ function pSummary(I){return I.rows.length?(I.can?`<b class="okc">${t('canBuild',
 function ideaBar(){const n=recipeList().filter(I=>!I.miss).length;$('ideaBar').innerHTML=`<button class="ideabar" onclick="openIdeas()">${ic('sparkle')}<span>${n?t('ideaNow',{n},n):t('ideaNone')}</span>${ic('arrow')}</button>`}
 function renderProjects(){
   counts();ideaBar();const g=$('pgrid');
-  if(!projects.length){g.innerHTML=`<div class="empty">${ILL_PROJ}<h3>${t('projEmpty')}</h3><p>${t('projEmptyD')}</p><div class="btns"><button class="btn pri" onclick="newProject()">${ic('plus')}${t('newProject')}</button></div></div>`;return}
+  if(!projects.length){g.innerHTML=`<div class="empty">${ILL_PROJ}<h3>${t('projEmpty')}</h3><p>${t('projEmptyD')}</p><div class="btns"><button class="btn pri" onclick="openStart()">${ic('plus')}${t('newProject')}</button></div></div>`;return}
   g.innerHTML=projects.slice().sort((a,b)=>b.upd-a.upd).map((p,k)=>{const I=pInfo(p);
     return `<button class="pcard" style="--i:${k}" onclick="openProject(${p.id})"><div class="pt"><h2>${esc(p.name)}</h2><span>${t('partsN',{n:I.rows.length},I.rows.length)}</span></div>
     ${p.note?`<p>${esc(p.note)}</p>`:''}${cellsHTML(I.st)}<div class="pmeta"><span>${t('inStockOf',{a:I.ok,b:I.rows.length},I.rows.length)}</span>${pSummary(I)}</div></button>`}).join('')+
-    `<button class="pcard new" style="--i:${projects.length}" onclick="newProject()">${ic('plus')}${t('newProject')}</button>`;
+    `<button class="pcard new" style="--i:${projects.length}" onclick="openStart()">${ic('plus')}${t('newProject')}</button>`;
 }
 function newProject(){const p=migProj({id:Date.now(),name:t('newProjectName'),upd:Date.now()},0);projects.push(p);saveProj();setTab('projects');openProject(p.id,true)}
 function pstatHTML(p){const I=pInfo(p);return `${cellsHTML(I.st,true)}<div class="pst-t"><b>${t('inStockOf',{a:I.ok,b:I.rows.length},I.rows.length)}</b><span>${I.rows.length?pSummary(I):t('projNoParts')}${p.built?' · '+t('builtCount',{n:p.built}):''}</span></div>`}
@@ -2512,7 +2540,7 @@ function openCatalog(q=''){
    <div class="cats ctc" id="ctCats"></div><div id="ctList"></div>`,
    foot:`<span class="sp"></span><button class="btn" onclick="closeSheet()">${t('cancel')}</button><button class="btn pri" id="ctGo" onclick="applyCatalog()">${ic('plus')}<span></span></button>`});
   ctList();ctFoot();
-  setTimeout(()=>{if(SH.kind==='catalog'&&!matchMedia('(pointer:coarse)').matches)$('ctQ')?.focus()},80);
+  focusSoon('ctQ');
 }
 function ctCat(k){CT.cat=CT.cat===k?'':k;ctList();$('ctCats').querySelector(`[data-c="${k}"]`)?.focus()}
 function ctList(){
@@ -2617,6 +2645,59 @@ function recipeInfo(r){
 /** Closest to done first: nothing missing, then the fewest missing parts, then the easier build. */
 function recipeList(){return RECIPES.map(recipeInfo).sort((a,b)=>a.miss-b.miss||b.ok-a.ok||a.r.lv-b.r.lv)}
 
+/* New project in three short steps. Nothing is saved before the last one.
+   W.parts: key -> {x: vault part, catalogue entry or new name, qty}. */
+let W=null;
+function openStart(){
+  const opt=(icn,a,b,run,id)=>`<button class="wzo" id="${id}" onclick="${run}"><span class="wzi">${ic(icn)}</span><span><b>${t(a)}</b><small>${t(b)}</small></span>${ic('arrow')}</button>`;
+  showSheet({kind:'start',title:`${ic('folder')}<span>${t('wzT')}</span>`,body:`<h3 class="wzq">${t('wzHow')}</h3><div class="wzl">${opt('sparkle','wzIdea','wzIdeaD','openIdeas()','wzIdea')}${opt('edit','wzOwn','wzOwnD','startWizard()','wzOwn')}${opt('list','wzList','wzListD','startList()','wzList')}</div>`});
+}
+function startList(){newProject();openBom(SH.id)}
+function startWizard(){W={step:1,name:'',note:'',q:'',parts:new Map()};renderWizard()}
+function renderWizard(){
+  const s=W.step,bar=`<ol class="wzs" aria-label="${t('wzStep',{a:s,b:3})}">${[1,2,3].map(k=>`<li class="${k===s?'on':k<s?'ok':''}"${k===s?' aria-current="step"':''}><i>${k<s?ic('check'):k}</i>${t('wzS'+k)}</li>`).join('')}</ol>`;
+  const body=s===1?`<div class="f"><label for="wzName">${t('wzNameQ')}</label><input id="wzName" class="pname" value="${esc(W.name)}" placeholder="${t('projNamePh')}" oninput="W.name=this.value;$('wzNext').disabled=!W.name.trim()" onkeydown="if(event.key==='Enter'&&W.name.trim())wzGo(1)" autocomplete="off" maxlength="120" enterkeyhint="next"></div><div class="f"><label for="wzNote">${t('wzNoteQ')}</label><textarea id="wzNote" oninput="W.note=this.value" placeholder="${t('projNotePh')}">${esc(W.note)}</textarea></div>`:
+   s===2?`<h3 class="wzq">${t('wzPartsQ')}</h3><div class="search ctq"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><input id="wzQ" type="search" value="${esc(W.q)}" placeholder="${t('wzFind')}" aria-label="${t('wzFind')}" oninput="W.q=this.value;wzList()" autocomplete="off" enterkeyhint="search"></div><div id="wzL"></div>`:
+   `<h3 class="wzq">${esc(W.name.trim())}</h3>${W.note.trim()?`<p class="muted wzn">${esc(W.note.trim())}</p>`:''}${wzCheck()}`;
+  showSheet({kind:'wizard',id:s,wide:true,title:`${ic('folder')}<span>${t('wzT')}</span>`,body:bar+body,
+   foot:`<button class="btn" onclick="wzGo(-1)">${t('wzBack')}</button><span class="sp"></span>${s<3?`<button class="btn pri" id="wzNext" onclick="wzGo(1)"${s===1&&!W.name.trim()?' disabled':''}>${t('wzNext')}${ic('arrow')}</button>`:`<button class="btn pri" id="wzNext" onclick="wzFinish()">${ic('check')}${t('wzDone')}</button>`}`});
+  if(s===2)wzList();
+  $('shBody').scrollTop=0;
+  if(s===1)focusSoon('wzName',true);else if(s===2)focusSoon('wzQ');
+}
+function wzGo(d){W.step+=d;W.step<1?openStart():renderWizard()}
+const wzKey=x=>x.names?'c'+x.id:x.id?'i'+x.id:'n'+nameKey(x.name);
+const wzName=x=>x.names?catName(x):x.name;
+const wzFind=k=>W.parts.get(k)?.x||(k[0]==='i'?items.find(i=>i.id===+k.slice(1)):k[0]==='c'?CATALOG[+k.slice(1)]:null);
+function wzRow(x){
+  const k=wzKey(x),n=W.parts.get(k)?.qty||0,nm=esc(wzName(x)),own=x.qty!==undefined,cat=x.cat||'oth';
+  return `<div class="ctr${n?' on':''}" style="--c:${ci(cat)[1]}" data-k="${esc(k)}"><div class="bn"><b>${nm}</b><small>${esc(own?[x.loc,cn(cat)].filter(Boolean).join(' · '):x.names?catDesc(x):cn(cat))}</small></div>${own?`<span class="cth"><i class="led ${n?(x.qty>=n?'ok':x.qty?'low':'out'):stock(x)}"></i>${t('have',{n:num(x.qty)})}</span>`:''}`+
+   (n?`<div class="q"><button class="qb" data-w="-1" aria-label="${t('catLess',{n:nm})}">${ic('minus')}</button><input class="qn" type="number" min="0" inputmode="numeric" value="${n}" aria-label="${t('need')}: ${nm}" onfocus="this.select()"><button class="qb" data-w="1" aria-label="${t('catMore',{n:nm})}">${ic('plus')}</button></div>`:`<button class="btn sm cta" data-w="1" aria-label="${t('catAdd',{n:nm})}">${ic('plus')}</button>`)+'</div>';
+}
+function wzList(){
+  const q=W.q.trim(),ws=wordsOf(q),picked=[...W.parts.values()].map(p=>p.x),inn=new Set(W.parts.keys());
+  const mine=items.filter(i=>!inn.has('i'+i.id)&&ws.every(w=>trNorm(i.name+' '+i.loc+' '+cn(i.cat)+' '+i.desc).includes(w)||flat(i.name).includes(w))).sort((a,b)=>(b.qty>0)-(a.qty>0)||a.name.localeCompare(b.name,LOC[lang]));
+  const cat=q?catFind(q).filter(c=>!inn.has('c'+c.id)&&!catOwned(c)).slice(0,12):[];
+  const sec=(h,L)=>L.length?`<div class="sec">${h}</div>${L.map(wzRow).join('')}`:'',LIM=q?30:12;
+  $('wzL').innerHTML=sec(t('wzPicked'),picked)+sec(t('wzMine'),mine.slice(0,LIM))+(mine.length>LIM?`<p class="muted wzn">${t('wzMore')}</p>`:'')+sec(t('wzCat'),cat)+
+   (q&&!mine.length&&!cat.length&&!inn.has('n'+nameKey(q))?`<div class="bom-empty"><b>${t('wzNone')}</b><br><button class="btn sm" style="margin-top:12px" onclick="wzAddNew()">${ic('plus')}${t('wzNew',{q:esc(q)})}</button></div>`:!q&&mine.length<=LIM?`<p class="muted wzn">${t('wzMore')}</p>`:'');
+}
+function wzAddNew(){const name=W.q.trim().slice(0,120),x={name,cat:guess(name)||'oth'};W.parts.set(wzKey(x),{x,qty:1});W.q=$('wzQ').value='';wzList();$('wzQ').focus()}
+function wzQty(k,d,v){
+  const x=wzFind(k);if(!x)return;const n=clamp(v!=null?parseInt(v)||0:(W.parts.get(k)?.qty||0)+d,0,9999);
+  n?W.parts.set(k,{x,qty:n}):W.parts.delete(k);
+  const y=$('shBody').scrollTop;wzList();$('shBody').scrollTop=y;
+  if(v==null)document.querySelector(`.ctr[data-k="${CSS.escape(k)}"] [data-w="${n?d:1}"]`)?.focus({preventScroll:true});
+}
+document.addEventListener('click',e=>{const b=e.target.closest('#wzL [data-w]');if(b)wzQty(b.closest('.ctr').dataset.k,+b.dataset.w)});
+document.addEventListener('change',e=>{if(e.target.matches('#wzL .qn'))wzQty(e.target.closest('.ctr').dataset.k,0,e.target.value)});
+function wzCheck(){
+  const L=[...W.parts.values()];if(!L.length)return `<div class="bom-empty">${t('wzEmpty')}</div>`;
+  const rows=L.map(({x,qty})=>{const have=x.qty||0;return{x,qty,have,s:have>=qty?'ok':have?'low':'out'}}),miss=rows.filter(r=>r.s!=='ok').length;
+  return `<div class="wzr ${miss?'':'ok'}">${ic(miss?'cart':'check')}<span>${miss?t('wzMissing',{n:miss},miss):t('wzAll')}</span></div><div class="bom idb">${rows.map(r=>`<div class="bom-row"><span class="ph mini" style="--c:${ci(r.x.cat)[1]}">${ic(ci(r.x.cat)[0],'ci')}</span><div class="bn"><b>${esc(wzName(r.x))}</b><small>${esc(r.x.loc||cn(r.x.cat))}</small></div><span class="need">×${num(r.qty)}</span><span class="have"><i class="led ${r.s}"></i><span class="sr">${t('st_'+r.s)}:</span> ${num(r.have)}</span></div>`).join('')}</div>`;
+}
+function wzFinish(){const w=W;W=null;createProject(w.name.trim(),w.note.trim(),[...w.parts.values()].map(p=>[p.x,p.qty]))}
+
 let IDEA_ONLY=false;
 const lvTag=l=>`<span class="lv l${l}"><i></i><i></i><i></i>${t('lv'+l)}</span>`;
 const ideaState=I=>I.miss?`<b class="outc">${t('ideaMiss',{n:I.miss},I.miss)}</b>`:`<b class="okc">${t('ideaReady')}</b>`;
@@ -2641,13 +2722,13 @@ function openIdea(id){
    foot:`<button class="btn ghost" onclick="openIdeas()" title="${t('ideaBack')}">${ic('list')}<span class="bl">${t('ideaBack')}</span></button><span class="sp"></span><button class="btn" onclick="copyWires('${id}')" title="${t('ideaCopy')}">${ic('copy')}<span class="bl">${t('ideaCopy')}</span></button><button class="btn pri" onclick="startIdea('${id}')">${ic('plus')}${t('ideaGo')}</button>`});
 }
 function copyWires(id){const txt=rWires(RECIPES.find(x=>x.id===id)).join('\n');(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast(t('copied')),()=>prompt('',txt))}
-/** Makes a project out of [vault part or catalogue entry, quantity] pairs. Parts that are not in the vault
+/** Makes a project out of [vault part, catalogue entry or {name,cat}, quantity] pairs. Parts that are not in the vault
     join it with 0 in stock, so the shopping list picks them up. Undo removes both again. */
 function createProject(name,note,list){
   const now=Date.now(),need=new Map(),fresh=[];let id=Math.max(now,...items.map(i=>i.id+1));
   for(const[x,qty]of list){
-    let it=x.names?catOwned(x):x;
-    if(!it){it=catItem(x,id++,0);items.push(it);fresh.push(it.id)}
+    let it=x.names?catOwned(x):x.id?x:findPart('',x.name);
+    if(!it){it=x.names?catItem(x,id++,0):migrate({id:id++,name:x.name,cat:x.cat,qty:0,low:0,upd:now,hist:[]},0);items.push(it);fresh.push(it.id)}
     need.set(it.id,(need.get(it.id)||0)+qty);
   }
   const p=migProj({id:Math.max(now,...projects.map(x=>x.id+1)),name,note,parts:[...need].map(([id,qty])=>({id,qty})),upd:now},0);
@@ -2800,7 +2881,7 @@ function palCommands(){
     {ic:'layers',l:t('catT'),run:()=>openCatalog()},
     {ic:'qr',l:t('scanT'),run:openScan},
     {ic:'pin',l:t('locs'),run:openLocs},
-    {ic:'folder',l:t('newProject'),run:newProject},
+    {ic:'folder',l:t('newProject'),run:openStart},
     {ic:'sparkle',l:t('ideaT'),run:openIdeas},
     {ic:'cart',l:t('shop'),run:shopList},
     {ic:'bolt',l:t('calcT'),run:()=>openCalc()},

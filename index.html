@@ -2229,6 +2229,223 @@ function delProject(id){
   toast(t('projDeleted',{n:p.name}),t('undo'),()=>{projects.splice(Math.min(k,projects.length),0,p);saveProj();renderProjects();stats();toast(t('restored'))});
 }
 
+/* ===================== Parça kataloğu =====================
+   Common parts, ready to add. One line each: name (en~tr~de when it is a word, not a part number) | category | package | type | key facts.
+   The type is a key of CTYPE, so a part is described in the user's language. */
+const CTYPE={
+ res:['Resistor','Direnç','Widerstand'],pot:['Potentiometer','Potansiyometre','Potentiometer'],cer:['Ceramic capacitor','Seramik kondansatör','Keramikkondensator'],ely:['Electrolytic capacitor, mind the polarity','Elektrolitik kondansatör, yönüne dikkat','Elektrolytkondensator, auf Polung achten'],
+ dio:['Rectifier diode','Doğrultucu diyot','Gleichrichterdiode'],sig:['Fast signal diode','Hızlı sinyal diyotu','Schnelle Signaldiode'],sch:['Schottky diode, low voltage drop','Schottky diyot, düşük gerilim düşümü','Schottky-Diode, geringer Spannungsabfall'],zen:['Zener diode','Zener diyot','Zenerdiode'],
+ npn:['NPN transistor','NPN transistör','NPN-Transistor'],pnp:['PNP transistor','PNP transistör','PNP-Transistor'],dar:['NPN Darlington transistor','NPN Darlington transistör','NPN-Darlington-Transistor'],nmos:['N-channel MOSFET','N kanal MOSFET','N-Kanal-MOSFET'],lmos:['N-channel MOSFET, switches from 5 V','N kanal MOSFET, 5 V ile sürülür','N-Kanal-MOSFET, schaltet mit 5 V'],
+ tim:['Timer','Zamanlayıcı','Timer'],opa:['Op-amp','Op-amp','Operationsverstärker'],cmp:['Comparator','Karşılaştırıcı','Komparator'],amp:['Audio amplifier','Ses yükselteci','Audioverstärker'],shr:['Shift register, 8 more outputs','Kaydırmalı kaydedici, 8 ek çıkış','Schieberegister, 8 weitere Ausgänge'],log:['Logic gates','Mantık kapıları','Logikgatter'],cnt:['Decade counter','Onlu sayıcı','Dezimalzähler'],mux:['Analog multiplexer','Analog çoklayıcı','Analog-Multiplexer'],
+ hbr:['Motor driver for two DC motors','İki DC motor sürücü','Motortreiber für zwei DC-Motoren'],drl:['Driver for relays and small motors','Röle ve küçük motor sürücü','Treiber für Relais und kleine Motoren'],opt:['Optocoupler','Optokuplör','Optokoppler'],ldr7:['Display driver','Ekran sürücü','Anzeigetreiber'],mcu:['Microcontroller chip','Mikrodenetleyici','Mikrocontroller'],iox:['8 more pins over I²C','I²C ile 8 ek bacak','8 weitere Pins über I²C'],eep:['EEPROM memory','EEPROM bellek','EEPROM-Speicher'],ref:['Adjustable voltage reference','Ayarlı gerilim referansı','Einstellbare Spannungsreferenz'],
+ ard:['Arduino board','Arduino kartı','Arduino-Board'],wif:['Board with Wi-Fi','Wi-Fi kartı','Board mit WLAN'],wbt:['Board with Wi-Fi and Bluetooth','Wi-Fi ve Bluetooth kartı','Board mit WLAN und Bluetooth'],cam:['Board with camera and Wi-Fi','Kameralı Wi-Fi kartı','Board mit Kamera und WLAN'],brd:['Microcontroller board','Mikrodenetleyici kartı','Mikrocontroller-Board'],sbc:['Small computer','Mini bilgisayar','Einplatinencomputer'],
+ blu:['Bluetooth module','Bluetooth modülü','Bluetooth-Modul'],rad:['Radio module','Radyo modülü','Funkmodul'],nfc:['RFID / NFC reader','RFID / NFC okuyucu','RFID-/NFC-Leser'],gps:['GPS receiver','GPS alıcısı','GPS-Empfänger'],rtc:['Real-time clock','Gerçek zamanlı saat','Echtzeituhr'],sdm:['microSD card module','microSD kart modülü','microSD-Kartenmodul'],pwm:['Driver for 16 servos or LEDs','16 servo veya LED sürücü','Treiber für 16 Servos oder LEDs'],can:['CAN bus module','CAN bus modülü','CAN-Bus-Modul'],mp3:['MP3 player','MP3 çalar','MP3-Player'],mic:['Digital microphone','Dijital mikrofon','Digitales Mikrofon'],usb:['USB to serial adapter','USB seri çevirici','USB-Seriell-Adapter'],
+ dis:['Distance sensor','Mesafe sensörü','Abstandssensor'],pir:['Motion sensor','Hareket sensörü','Bewegungsmelder'],thu:['Temperature and humidity sensor','Sıcaklık ve nem sensörü','Temperatur- und Feuchtesensor'],tpr:['Temperature and pressure sensor','Sıcaklık ve basınç sensörü','Temperatur- und Drucksensor'],tem:['Temperature sensor','Sıcaklık sensörü','Temperatursensor'],lig:['Light sensor','Işık sensörü','Lichtsensor'],imu:['Motion and tilt sensor','İvme ve açı sensörü','Bewegungs- und Neigungssensor'],gas:['Gas and smoke sensor','Gaz ve duman sensörü','Gas- und Rauchsensor'],co2:['CO₂ sensor','CO₂ sensörü','CO₂-Sensor'],soi:['Soil moisture sensor','Toprak nemi sensörü','Bodenfeuchtesensor'],rai:['Rain sensor','Yağmur sensörü','Regensensor'],lin:['Line and obstacle sensor','Çizgi ve engel sensörü','Linien- und Hindernissensor'],sou:['Sound sensor','Ses sensörü','Geräuschsensor'],wei:['Weight sensor amplifier','Ağırlık sensörü yükselteci','Wägezellenverstärker'],cel:['Load cell','Yük hücresi','Wägezelle'],col:['Color sensor','Renk sensörü','Farbsensor'],pul:['Heart rate sensor','Nabız sensörü','Pulssensor'],cur:['Current sensor','Akım sensörü','Stromsensor'],hal:['Magnet sensor','Mıknatıs sensörü','Magnetsensor'],vib:['Vibration sensor','Titreşim sensörü','Vibrationssensor'],fla:['Flame sensor','Alev sensörü','Flammensensor'],tou:['Touch sensor','Dokunmatik sensör','Berührungssensor'],wat:['Water level sensor','Su seviyesi sensörü','Wasserstandssensor'],
+ led:['LED','LED','LED'],rgb:['RGB LED','RGB LED','RGB-LED'],str:['Addressable LED strip','Adreslenebilir LED şerit','Adressierbarer LED-Streifen'],lcd:['Text display','Yazı ekranı','Textdisplay'],ole:['OLED display','OLED ekran','OLED-Display'],tft:['Color display','Renkli ekran','Farbdisplay'],seg:['Number display','Rakam göstergesi','Ziffernanzeige'],mat:['LED matrix','LED matris','LED-Matrix'],epa:['E-paper display','E-kâğıt ekran','E-Paper-Display'],
+ srv:['Servo motor','Servo motor','Servomotor'],gea:['DC gear motor','Redüktörlü DC motor','DC-Getriebemotor'],ste:['Stepper motor','Adım motoru','Schrittmotor'],std:['Stepper motor driver','Adım motoru sürücü','Schrittmotortreiber'],rel:['Relay module','Röle modülü','Relaismodul'],bua:['Buzzer that beeps on its own','Kendi öten buzzer','Summer mit eigenem Ton'],bup:['Buzzer that plays notes','Nota çalabilen buzzer','Summer für Töne'],pum:['Water pump','Su pompası','Wasserpumpe'],fan:['Fan','Fan','Lüfter'],sol:['Solenoid lock','Solenoid kilit','Magnetschloss'],spk:['Speaker','Hoparlör','Lautsprecher'],
+ bat:['Battery','Pil','Batterie'],hol:['Battery holder','Pil yuvası','Batteriehalter'],chg:['Battery charger','Pil şarj modülü','Akkulader'],boo:['Raises the voltage','Gerilim yükseltici','Hebt die Spannung an'],buc:['Lowers the voltage','Gerilim düşürücü','Senkt die Spannung'],reg:['Voltage regulator','Gerilim regülatörü','Spannungsregler'],psu:['Power supply','Güç kaynağı','Netzteil'],pv:['Solar panel','Güneş paneli','Solarmodul'],
+ jum:['Jumper wires','Jumper kablo','Steckbrücken'],con:['Connector','Konnektör','Steckverbinder'],but:['Button or switch','Buton veya anahtar','Taster oder Schalter'],enc:['Input module','Giriş modülü','Eingabemodul'],bre:['Solderless board','Lehimsiz devre tahtası','Steckplatine'],too:['Tool','Alet','Werkzeug'],wor:['Workshop supply','Atölye malzemesi','Werkstattbedarf']};
+const CATALOG=(['100Ω','220Ω','330Ω','470Ω','1k','2.2k','4.7k','10k','22k','47k','100k','1M'].map(v=>`${v} resistor~${v} direnç~${v} Widerstand|res|1/4 W|res|`).join('\n')+`
+10k potentiometer~10k potansiyometre~10k Potentiometer|res||pot|
+22pF capacitor~22pF kondansatör~22pF Kondensator|cap||cer|50 V
+10nF capacitor~10nF kondansatör~10nF Kondensator|cap||cer|50 V
+100nF capacitor~100nF kondansatör~100nF Kondensator|cap||cer|50 V
+1µF capacitor~1µF kondansatör~1µF Kondensator|cap||ely|
+10µF capacitor~10µF kondansatör~10µF Kondensator|cap||ely|25 V
+100µF capacitor~100µF kondansatör~100µF Kondensator|cap||ely|25 V
+470µF capacitor~470µF kondansatör~470µF Kondensator|cap||ely|25 V
+1000µF capacitor~1000µF kondansatör~1000µF Kondensator|cap||ely|16 V
+1N4007|oth|DO-41|dio|1 A · 1000 V
+1N4148|oth|DO-35|sig|100 V
+1N5819|oth|DO-41|sch|1 A · 40 V
+1N4733A|oth|DO-41|zen|5.1 V · 1 W
+BC547|tr|TO-92|npn|45 V · 100 mA
+BC557|tr|TO-92|pnp|45 V · 100 mA
+2N2222|tr|TO-92|npn|40 V · 600 mA
+2N3904|tr|TO-92|npn|40 V · 200 mA
+2N3906|tr|TO-92|pnp|40 V · 200 mA
+BD139|tr|TO-126|npn|80 V · 1.5 A
+TIP31C|tr|TO-220|npn|100 V · 3 A
+TIP120|tr|TO-220|dar|60 V · 5 A
+2N7000|tr|TO-92|nmos|60 V · 200 mA
+IRFZ44N|tr|TO-220|nmos|55 V
+IRLZ44N|tr|TO-220|lmos|55 V
+IRF520N|tr|TO-220|nmos|100 V
+NE555|ic|DIP-8|tim|4.5–16 V
+LM358|ic|DIP-8|opa|3–32 V
+LM324|ic|DIP-14|opa|3–32 V
+LM393|ic|DIP-8|cmp|2–36 V
+LM386|ic|DIP-8|amp|4–12 V
+74HC595|ic|DIP-16|shr|2–6 V
+74HC00|ic|DIP-14|log|4 × NAND · 2–6 V
+74HC04|ic|DIP-14|log|6 × NOT · 2–6 V
+74HC08|ic|DIP-14|log|4 × AND · 2–6 V
+74HC32|ic|DIP-14|log|4 × OR · 2–6 V
+CD4017|ic|DIP-16|cnt|3–15 V
+CD4051|ic|DIP-16|mux|3–15 V
+L293D|ic|DIP-16|hbr|4.5–36 V · 600 mA
+ULN2003A|ic|DIP-16|drl|50 V · 500 mA
+PC817|ic|DIP-4|opt|
+MAX7219|ic|DIP-24|ldr7|4–5.5 V
+ATmega328P|ic|DIP-28|mcu|1.8–5.5 V
+ATtiny85|ic|DIP-8|mcu|2.7–5.5 V
+PCF8574|ic|DIP-16|iox|2.5–6 V
+24LC256|ic|DIP-8|eep|256 kbit · I²C
+TL431|ic|TO-92|ref|2.5–36 V
+Arduino Uno R3|mod||ard|5 V · ATmega328P
+Arduino Uno R4 WiFi|mod||ard|5 V · Wi-Fi
+Arduino Nano|mod||ard|5 V · ATmega328P
+Arduino Mega 2560|mod||ard|5 V · ATmega2560
+Arduino Leonardo|mod||ard|5 V · USB HID
+Arduino Pro Mini|mod||ard|3.3 / 5 V
+ESP32 DevKit V1|mod||wbt|3.3 V
+ESP32-S3 DevKitC|mod||wbt|3.3 V
+ESP32-C3 SuperMini|mod||wbt|3.3 V
+ESP32-CAM|mod||cam|OV2640
+NodeMCU ESP8266|mod||wif|3.3 V
+Wemos D1 Mini|mod||wif|3.3 V · ESP8266
+ESP-01|mod||wif|3.3 V · ESP8266
+Raspberry Pi Pico|mod||brd|3.3 V · RP2040
+Raspberry Pi Pico W|mod||wbt|3.3 V · RP2040
+Raspberry Pi Zero 2 W|mod||sbc|5 V
+Raspberry Pi 4|mod||sbc|5 V · USB-C
+Raspberry Pi 5|mod||sbc|5 V · USB-C
+BBC micro:bit V2|mod||brd|3.3 V
+STM32 Blue Pill|mod||brd|3.3 V · STM32F103
+HC-05|mod||blu|3.3 V · UART
+HM-10|mod||blu|3.3 V · BLE
+NRF24L01|mod||rad|3.3 V · 2.4 GHz · SPI
+SX1278 LoRa|mod||rad|3.3 V · 433 MHz · SPI
+RC522 RFID|mod||nfc|3.3 V · 13.56 MHz · SPI
+PN532 NFC|mod||nfc|13.56 MHz
+NEO-6M GPS|mod||gps|UART
+DS3231 RTC|mod||rtc|I²C
+microSD card module~microSD kart modülü~microSD-Kartenmodul|mod||sdm|SPI
+PCA9685|mod||pwm|I²C
+MCP2515 CAN|mod||can|5 V · SPI
+DFPlayer Mini|mod||mp3|3.2–5 V
+INMP441 microphone~INMP441 mikrofon~INMP441 Mikrofon|mod||mic|3.3 V · I²S
+MAX98357A|mod||amp|I²S · 3 W
+FT232RL USB serial~FT232RL USB seri çevirici~FT232RL USB-Seriell|mod||usb|3.3 / 5 V
+HC-SR04|sen||dis|5 V · 2–400 cm
+VL53L0X|sen||dis|I²C · 2 m
+HC-SR501 PIR|sen||pir|4.5–20 V
+DHT11|sen||thu|3.3–5 V
+DHT22|sen||thu|3.3–5 V
+BME280|sen||thu|3.3 V · I²C
+BMP280|sen||tpr|3.3 V · I²C
+DS18B20|sen|TO-92|tem|3–5.5 V · 1-Wire
+LM35|sen|TO-92|tem|4–30 V · 10 mV/°C
+LDR|sen||lig|
+BH1750|sen||lig|I²C · lux
+MPU-6050|sen||imu|I²C
+MQ-2|sen||gas|5 V
+MQ-135|sen||gas|5 V
+SCD40|sen||co2|I²C
+Soil moisture sensor~Toprak nemi sensörü~Bodenfeuchtesensor|sen||soi|3.3–5 V
+Rain sensor~Yağmur sensörü~Regensensor|sen||rai|3.3–5 V
+Water level sensor~Su seviyesi sensörü~Wasserstandssensor|sen||wat|3.3–5 V
+TCRT5000 line sensor~TCRT5000 çizgi sensörü~TCRT5000 Liniensensor|sen||lin|3.3–5 V
+IR obstacle sensor~Kızılötesi engel sensörü~IR-Hindernissensor|sen||lin|3.3–5 V
+KY-038 sound sensor~KY-038 ses sensörü~KY-038 Geräuschsensor|sen||sou|3.3–5 V
+HX711|sen||wei|
+Load cell 5kg~Yük hücresi 5kg~Wägezelle 5kg|sen||cel|
+TCS34725|sen||col|I²C
+MAX30102|sen||pul|I²C
+ACS712|sen||cur|5 V
+A3144|sen||hal|4.5–24 V
+SW-420|sen||vib|3.3–5 V
+Flame sensor~Alev sensörü~Flammensensor|sen||fla|3.3–5 V
+TTP223|sen||tou|2–5.5 V
+Red LED 5mm~Kırmızı LED 5mm~Rote LED 5mm|led|5 mm|led|~2 V · 20 mA
+Green LED 5mm~Yeşil LED 5mm~Grüne LED 5mm|led|5 mm|led|20 mA
+Yellow LED 5mm~Sarı LED 5mm~Gelbe LED 5mm|led|5 mm|led|~2 V · 20 mA
+Blue LED 5mm~Mavi LED 5mm~Blaue LED 5mm|led|5 mm|led|~3 V · 20 mA
+White LED 5mm~Beyaz LED 5mm~Weiße LED 5mm|led|5 mm|led|~3 V · 20 mA
+RGB LED 5mm|led|5 mm|rgb|
+WS2812B LED strip~WS2812B LED şerit~WS2812B LED-Streifen|led||str|5 V
+LCD 16x2 I2C|led||lcd|5 V · I²C
+LCD 20x4 I2C|led||lcd|5 V · I²C
+OLED 0.96 SSD1306|led||ole|128 × 64 · I²C
+OLED 1.3 SH1106|led||ole|128 × 64 · I²C
+TFT 1.8 ST7735|led||tft|128 × 160 · SPI
+TFT 2.4 ILI9341|led||tft|240 × 320 · SPI
+TM1637|led||seg|3.3–5 V
+7 segment display~7 segment gösterge~7-Segment-Anzeige|led||seg|
+MAX7219 8x8 matrix~MAX7219 8x8 matris~MAX7219 8x8 Matrix|led||mat|5 V · SPI
+E-paper 2.9~E-kâğıt 2.9~E-Paper 2.9|led||epa|3.3 V · SPI
+SG90 servo|mot||srv|4.8–6 V
+MG996R servo|mot||srv|4.8–6 V
+TT gear motor~TT motor~TT Getriebemotor|mot||gea|3–6 V
+28BYJ-48|mot||ste|5 V
+NEMA17|mot||ste|
+L298N|mot||hbr|5–35 V · 2 A
+TB6612FNG|mot||hbr|1.2 A
+DRV8833|mot||hbr|2.7–10.8 V
+A4988|mot||std|8–35 V
+DRV8825|mot||std|8.2–45 V
+TMC2209|mot||std|
+Relay module 5V~Röle modülü 5V~Relaismodul 5V|mot||rel|5 V
+Active buzzer~Aktif buzzer~Aktiver Summer|mot||bua|3–5 V
+Passive buzzer~Pasif buzzer~Passiver Summer|mot||bup|3–5 V
+Mini water pump~Mini su pompası~Mini-Wasserpumpe|mot||pum|3–6 V
+5V fan~5V fan~5V Lüfter|mot||fan|5 V
+Solenoid lock 12V~Solenoid kilit 12V~Magnetschloss 12V|mot||sol|12 V
+Speaker 8Ω~Hoparlör 8Ω~Lautsprecher 8Ω|mot||spk|
+9V battery~9V pil~9V Batterie|pwr||bat|9 V
+18650 battery~18650 pil~18650 Akku|pwr||bat|3.7 V
+LiPo battery 3.7V~LiPo pil 3.7V~LiPo Akku 3.7V|pwr||bat|3.7 V
+18650 holder 2S~18650 pil yuvası 2S~18650 Halter 2S|pwr||hol|7.4 V
+4xAA battery holder~4xAA pil yuvası~4xAA Batteriehalter|pwr||hol|6 V
+TP4056|pwr||chg|1 A · USB
+MT3608|pwr||boo|2–24 V in
+LM2596|pwr||buc|max 40 V in
+LM7805|pwr|TO-220|reg|5 V
+AMS1117-3.3|pwr|SOT-223|reg|3.3 V
+LM317|pwr|TO-220|reg|1.25–37 V
+MB102 power module~MB102 güç modülü~MB102 Netzteilmodul|pwr||psu|3.3 / 5 V
+5V power adapter~5V adaptör~5V Netzteil|pwr||psu|5 V
+12V power adapter~12V adaptör~12V Netzteil|pwr||psu|12 V
+Solar panel 6V~Güneş paneli 6V~Solarmodul 6V|pwr||pv|6 V
+Jumper wires M-M~Jumper kablo E-E~Steckbrücken M-M|cab||jum|
+Jumper wires M-F~Jumper kablo E-D~Steckbrücken M-F|cab||jum|
+Jumper wires F-F~Jumper kablo D-D~Steckbrücken F-F|cab||jum|
+Pin header 1x40~Pin header 1x40~Stiftleiste 1x40|cab|2.54 mm|con|
+Screw terminal 2P~Vidalı klemens 2P~Schraubklemme 2P|cab|5.08 mm|con|
+JST-XH 2P|cab|2.5 mm|con|
+DC jack 5.5x2.1~DC jak 5.5x2.1~DC-Buchse 5.5x2.1|cab||con|
+USB cable A-B~USB kablo A-B~USB-Kabel A-B|cab||con|
+Push button~Buton~Taster|oth|6 × 6 mm|but|
+Toggle switch~Anahtar~Kippschalter|oth||but|
+Rotary encoder KY-040~Döner encoder KY-040~Drehgeber KY-040|oth||enc|
+Joystick module~Joystick modülü~Joystick-Modul|oth||enc|
+4x4 keypad~4x4 tuş takımı~4x4 Tastenfeld|oth||enc|
+Breadboard 830|tool||bre|
+Breadboard 400|tool||bre|
+Perfboard~Delikli pertinaks~Lochrasterplatine|tool||wor|
+Soldering iron~Havya~Lötkolben|tool||too|
+Solder wire~Lehim teli~Lötzinn|tool||wor|
+Multimeter~Multimetre~Multimeter|tool||too|
+Heat shrink tubing~Isıyla daralan makaron~Schrumpfschlauch|tool||wor|
+Logic analyzer~Lojik analizör~Logikanalysator|tool||too|24 MHz`).split('\n').map((l,id)=>{const[n,cat,pkg,type,spec]=l.split('|');return{id,names:n.split('~'),cat,pkg,type,spec}});
+const CAT_BY={};CATALOG.forEach(c=>c.names.forEach(n=>CAT_BY[nameKey(n)]??=c));
+const LI=()=>({en:0,tr:1,de:2})[lang]||0;
+const catName=c=>c.names[LI()]||c.names[0];
+const catDesc=c=>[CTYPE[c.type][LI()],c.spec].filter(Boolean).join(' · ');
+/** The vault part a catalogue entry stands for, whatever language it was added in. A part that is
+    itself another entry (Pico W for Pico) is not taken. */
+function catOwned(c){
+  for(const n of c.names){const i=findPart('',n);if(i)return i}
+  for(const n of c.names){const i=bomMatch({name:n,cat:'',qty:1});if(i&&(CAT_BY[nameKey(i.name)]??c)===c)return i}
+  return null;
+}
+/** Words in any order, in any of the three languages. */
+function catFind(q,cat){
+  const ws=wordsOf(q);
+  return CATALOG.filter(c=>{if(cat&&c.cat!==cat)return false;if(!ws.length)return true;
+    const text=trNorm([...c.names,...CTYPE[c.type],c.spec,c.pkg].join(' ').replace(/²/g,'2').replace(/₂/g,'2')),f=flat(text);return ws.every(w=>text.includes(w)||f.includes(w))});
+}
+
 /* ===================== Projeye liste yapıştırma =====================
    Lists as people write them ("3x 10k resistor", "- Servo: 2 adet") and as KiCad, EasyEDA and JLCPCB export them. */
 const UNIT='(?:[kmgµunp]?(?:Ω|ohm|v|a|w|f|h|hz|ah|b)|[kmr]|volt|amp|watt|mm|cm|inch|inç|"|pin|bit|bits|way|segment|seg|digit|channel|kanal|kanallı|haneli|li|lı|lu|lü|yollu|fach|polig|stellig)(?![a-zçğıöşü])';

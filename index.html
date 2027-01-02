@@ -1641,7 +1641,9 @@ function orderCur(head,rows,col){
   const s=(head[col.price]||'')+' '+rows.slice(0,5).map(r=>r[col.price]||'').join(' ');
   return /€|\bEUR\b/i.test(s)?'EUR':/£|\bGBP\b/i.test(s)?'GBP':/₺|\bTRY\b|\bTL\b/i.test(s)?'TRY':/\$|\bUSD\b/i.test(s)?'USD':/lcsc/i.test(head.join())?'USD':cur;
 }
-const findPart=(sku,name)=>(sku&&items.find(i=>i.sku&&i.sku.toLowerCase()===sku.toLowerCase()))||(name&&flat(name)&&items.find(i=>flat(i.name)===flat(name)))||null;
+/* A name without spaces and signs, but 2.2k and 22k stay different. */
+const nameKey=s=>flat(String(s).replace(/(\d)[.,](?=\d)/g,'$1p'));
+const findPart=(sku,name)=>(sku&&items.find(i=>i.sku&&i.sku.toLowerCase()===sku.toLowerCase()))||(name&&flat(name)&&items.find(i=>nameKey(i.name)===nameKey(name)))||null;
 function orderLines(){
   const{rows,col,sep}=O,get=(r,k)=>col[k]>=0?r[col[k]]||'':'',map=new Map();
   for(const r of rows){

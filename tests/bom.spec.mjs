@@ -110,3 +110,10 @@ test('a file works too, cancel leaves the project alone, and names are shown as 
   expect(await page.evaluate(() => [projects[0].parts.length, items.length])).toEqual([1, 11]);
   errors();
 });
+
+test('22k and 2.2k are different parts', async ({ page }) => {
+  await open(page);
+  await page.evaluate(() => { items.push(migrate({ id: 90, name: '2.2k resistor', cat: 'res', qty: 5 }), migrate({ id: 91, name: '22k resistor', cat: 'res', qty: 5 })); });
+  expect(await lines(page, '22k resistor\n2.2k resistor\n2,2k resistor')).toEqual([['22k resistor', 1, 91], ['2.2k resistor', 2, 90]]);
+  expect(await page.evaluate(() => { items = items.filter((i) => i.id !== 91); return findPart('', '22k resistor') ?? null; })).toBeNull();
+});

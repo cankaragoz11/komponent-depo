@@ -4,6 +4,9 @@ All notable changes to Komponent Depo. Dates are YYYY-MM-DD.
 
 ## [Unreleased]
 
+### Fixed
+- A 22k resistor was taken for a 2.2k one (and 47k for 4.7k) when an order or a parts list was imported, because the decimal point was ignored.
+
 ## [2.5.1] - 2026-12-29
 
 ### Fixed

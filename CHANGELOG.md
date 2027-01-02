@@ -7,6 +7,7 @@ All notable changes to Komponent Depo. Dates are YYYY-MM-DD.
 ### Added
 - **Part catalogue.** More than 190 common parts, from resistors and sensors to Arduino and ESP32 boards, motors and displays, ready to add. Search in English, Turkish or German ("temperature", "sıcaklık"), set how many you have and add them all at once. Parts you already own show their stock and are topped up.
 - While you type the name of a new part, matching catalogue entries appear below it. One tap fills in the category, package and description.
+- **What can I build?** *Project ideas* compares 24 small builds with your vault and puts the ones you can make right now on top: night light, parking sensor, self-watering plant, line-following robot, Wi-Fi weather station and more. Each has its parts with stock lights, the wiring pin by pin and a warning where something can break. *Start this project* turns it into a project, and what is missing goes on the shopping list.
 
 ### Fixed
 - A 22k resistor was taken for a 2.2k one (and 47k for 4.7k) when an order or a parts list was imported, because the decimal point was ignored.

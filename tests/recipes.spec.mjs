@@ -70,3 +70,39 @@ test('having everything makes every idea possible', async ({ page }) => {
   await open(page);
   expect(await page.evaluate(() => { items = CATALOG.map((c) => catItem(c, c.id + 1, 9)); return recipeList().filter((I) => I.miss).map((I) => I.r.id); })).toEqual([]);
 });
+
+test('an idea becomes a project, missing parts join the vault with 0, undo removes both', async ({ page }) => {
+  const clean = trackErrors(page);
+  await open(page, [['Arduino Uno R3', 'mod', 1], ['10k Ohm', 'res', 10]]);
+  await page.click('.tab[data-tab=projects]');
+  await expect(page.locator('.ideabar')).toHaveText('See what you can build with your parts');
+  await page.click('.ideabar');
+  await page.click('.idea:has-text("Automatic night light")');
+  await expect(page.locator('.idb')).toContainText('10k Ohm');
+  await expect(page.locator('#sheet')).toContainText('3 parts missing');
+  await page.click('text=Start this project');
+  await expect(page.locator('#p_name')).toHaveValue('Automatic night light');
+  await expect(page.locator('#p_note')).toHaveValue(/A0→?.*10k → GND/s);
+  expect(await page.evaluate(() => [projects.length, projects[0].parts.length, items.map((i) => [i.name, i.qty])])).toEqual([1, 5, [['Arduino Uno R3', 1], ['10k Ohm', 10], ['LDR', 0], ['White LED 5mm', 0], ['220Ω resistor', 0]]]);
+  expect(await page.evaluate(() => buyLines().length)).toBeGreaterThanOrEqual(3);
+  await page.click('.toast button');
+  expect(await page.evaluate(() => [projects.length, items.length])).toEqual([0, 2]);
+  clean();
+});
+
+test('the filter shows only what can be built now', async ({ page }) => {
+  await open(page, BLINK);
+  await page.click('.tab[data-tab=projects]');
+  await expect(page.locator('.ideabar')).toHaveText('You can build 1 project with your parts');
+  await page.click('.ideabar');
+  await expect(page.locator('.idea')).toHaveCount(24);
+  await page.check('#ideaOnly');
+  await expect(page.locator('.idea')).toHaveCount(1);
+});
+
+test('wiring is readable in Turkish', async ({ page }) => {
+  await open(page, BLINK, 'tr');
+  await page.evaluate(() => openIdea('plant'));
+  await expect(page.locator('.wires')).toContainText('röle');
+  await expect(page.locator('.wires')).not.toContainText(/relay|pump\b|soil/);
+});

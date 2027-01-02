@@ -425,6 +425,30 @@ mark{background:rgba(242,169,59,.28);color:inherit;border-radius:3px;padding:0 1
 .cam[hidden]{display:none}
 .cam video{width:100%;height:100%;object-fit:cover;display:block}
 .cam i{position:absolute;inset:18% 26%;border:2px solid #fff;border-radius:12px;box-shadow:0 0 0 999px rgb(0 0 0/.35)}
+.ideabar{width:100%;display:flex;align-items:center;gap:10px;padding:12px 14px;margin-bottom:14px;border:1px solid var(--acc-line);border-radius:var(--r-lg);background:var(--acc-soft);color:var(--tx);font-weight:600;font-size:14px;text-align:left;cursor:pointer;touch-action:manipulation;transition:transform .1s var(--ease-out),border-color .15s ease}
+.ideabar span{flex:1}
+.ideabar svg{color:var(--acc-tx)}
+.ideabar:active{transform:scale(.995)}
+.ckl{display:flex;align-items:center;gap:9px;margin:12px 0 14px;font-size:13.5px;font-weight:550;cursor:pointer;width:fit-content}
+.ckl input{width:18px;height:18px;accent-color:var(--acc)}
+.ideas{display:grid;gap:10px}
+.pcard.idea{min-height:0;gap:9px;width:100%}
+.pcard.idea h2{white-space:normal}
+.lv{display:inline-flex;align-items:center;gap:3px;font-size:12px;color:var(--tx2);white-space:nowrap}
+.lv i{width:5px;height:10px;border-radius:1.5px;background:var(--ghost);box-shadow:inset 0 0 0 1px var(--line2)}
+.lv i:last-of-type{margin-right:4px}
+.lv.l1 i:first-child,.lv.l2 i:not(:nth-child(3)),.lv.l3 i{background:var(--tx2);box-shadow:none}
+.ideaD{font-size:15px;line-height:1.5;text-wrap:pretty}
+.ideaM{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:10px;font-size:13px}
+.idb .bom-row{grid-template-columns:40px minmax(0,1fr) auto 52px}
+.idb .bom-row .bn b{display:block;font-weight:600;overflow-wrap:anywhere}
+.idb .bom-row .have{grid-column:auto;justify-content:flex-end}
+.idb .need{font-weight:650;font-variant-numeric:tabular-nums}
+.wires{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:0 18px;font:500 12.5px/1.4 var(--mono)}
+.wires li{padding:7px 0;border-bottom:1px solid var(--line)}
+.wires i{font-style:normal;color:var(--acc-tx);margin:0 7px}
+.tipb{display:flex;gap:10px;margin-top:16px;padding:11px 13px;border-radius:var(--r);background:var(--s2);font-size:13px;line-height:1.5}
+.tipb svg{color:var(--low);margin-top:1px}
 .ctsug{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 .ctsug:empty{display:none}
 .ctq{margin:14px 0 12px}
@@ -710,6 +734,7 @@ button,a,.chip,.tab,.seg button{-webkit-touch-callout:none}
   </section>
   <section id="v-projects" class="view" hidden aria-labelledby="projH">
     <div class="vhead"><div><h1 id="projH" data-i="projects"></h1><p data-i="projSub"></p></div></div>
+    <div id="ideaBar"></div>
     <div class="pgrid" id="pgrid"></div>
   </section>
   <footer class="foot" id="foot"></footer>
@@ -750,7 +775,8 @@ button,a,.chip,.tab,.seg button{-webkit-touch-callout:none}
 <script>
 /* ===================== Diller ===================== */
 const I18N={
-en:{catT:'Part catalogue',catS:'Catalogue',catIn:'Choose what you have with + and set how many. Name, category and description are filled in for you.',catPh:'Search: ESP32, temperature, 10k…',catGo:'Add {n} parts',catGo_1:'Add 1 part',catNone:'Not in the catalogue',catNoneD:'You can still add it by typing its name.',catDone:'{n} parts added to stock',catDone_1:'1 part added to stock',catPick:'Pick from the catalogue',catAdd:'Add {n}',catLess:'One fewer: {n}',catMore:'One more: {n}',
+en:{ideaT:'Project ideas',ideaIn:'Sorted by what is in your vault: the ones you can build right now come first.',ideaNow:'You can build {n} projects with your parts',ideaNow_1:'You can build 1 project with your parts',ideaNone:'See what you can build with your parts',ideaOnly:'Only what I can build now',ideaZero:'Nothing is complete yet. Turn off the filter to see what is closest.',ideaReady:'Ready to build',ideaMiss:'{n} parts missing',ideaMiss_1:'1 part missing',ideaGo:'Start this project',ideaWire:'Wiring',ideaCopy:'Copy wiring',ideaNote:'You also need a breadboard and jumper wires. SW is a push button, M a motor.',ideaDone:'“{n}” is in your projects',ideaBack:'All ideas',lv1:'Easy',lv2:'Medium',lv3:'Hard',orPart:'or',
+catT:'Part catalogue',catS:'Catalogue',catIn:'Choose what you have with + and set how many. Name, category and description are filled in for you.',catPh:'Search: ESP32, temperature, 10k…',catGo:'Add {n} parts',catGo_1:'Add 1 part',catNone:'Not in the catalogue',catNoneD:'You can still add it by typing its name.',catDone:'{n} parts added to stock',catDone_1:'1 part added to stock',catPick:'Pick from the catalogue',catAdd:'Add {n}',catLess:'One fewer: {n}',catMore:'One more: {n}',
 pinsL:'Pins',pinsDip:'Seen from above, notch at the top.',pinsTo92:'Flat, printed side facing you, legs down.',pinsTo:'Printed side facing you, legs down.',pinsNote:'Makers sometimes change the order, so check the datasheet before you connect power.',pinsTwo:'This part is sold with two different orders (E-B-C and C-B-E). Test yours with a multimeter first.',app:'Component Vault',tagline:'Count, find and restock your parts',skip:'Skip to content',parts:'Parts',projects:'Projects',shop:'Shopping list',newPart:'New part',newProject:'New project',
 cmdPh:'Search or run a command…',searchPh:'Search parts, categories, locations, notes…',sortBy:'Sort',view:'View',status:'Status',
 allStock:'All stock',st_ok:'In stock',st_low:'Low stock',st_out:'Out of stock',favs:'Favorites',
@@ -803,7 +829,8 @@ shortcuts:'Shortcuts',kSearch:'search',kCmd:'commands',kNew:'new',kEsc:'close',k
 demoProj:'Obstacle-avoiding robot',demoProjNote:'Arduino drives two motors; the ultrasonic sensor stops it before walls.',
 c_cap:'Capacitor',c_res:'Resistor',c_tr:'Transistor',c_ic:'IC / Chip',c_led:'LED / Display',c_sen:'Sensor',c_mod:'Module / Board',c_cab:'Cable / Connector',c_pwr:'Power',c_mot:'Motor / Relay',c_tool:'Tool / Equipment',c_oth:'Other',
 d1:'ATmega328P development board. 14 digital I/O, 6 analog inputs, USB programming.',d2:'Dual-core microcontroller with WiFi + Bluetooth.',d3:'1/4W carbon film, 5% tolerance. For pull-up / pull-down.',d4:'Digital temperature (-40~80°C) and humidity (0-100%) sensor.',d5:'Standard 5mm red LED, 20mA.',d6:'Distance sensor, 2–400 cm, 5V.',l1:'Shelf 1',l2:'Drawer A',l3:'Box 3',l4:'Drawer B'},
-tr:{catT:'Parça kataloğu',catS:'Katalog',catIn:'Elinde olanları + ile seç, kaç tane olduğunu yaz. Ad, kategori ve açıklama kendiliğinden dolar.',catPh:'Ara: ESP32, sıcaklık, 10k…',catGo:'{n} parçayı ekle',catGo_1:'1 parçayı ekle',catNone:'Katalogda yok',catNoneD:'Adını yazarak yine de ekleyebilirsin.',catDone:'{n} parça stoğa eklendi',catDone_1:'1 parça stoğa eklendi',catPick:'Katalogdan seç',catAdd:'{n} ekle',catLess:'Bir azalt: {n}',catMore:'Bir artır: {n}',
+tr:{ideaT:'Proje fikirleri',ideaIn:'Depondaki parçalara göre sıralı: hemen yapabileceklerin en üstte.',ideaNow:'Parçalarınla {n} proje yapabilirsin',ideaNow_1:'Parçalarınla 1 proje yapabilirsin',ideaNone:'Parçalarınla ne yapabileceğine bak',ideaOnly:'Sadece şimdi yapabileceklerim',ideaZero:'Henüz tamamı olan yok. En yakın olanları görmek için filtreyi kapat.',ideaReady:'Yapmaya hazır',ideaMiss:'{n} parça eksik',ideaMiss_1:'1 parça eksik',ideaGo:'Bu projeye başla',ideaWire:'Bağlantılar',ideaCopy:'Bağlantıları kopyala',ideaNote:'Ayrıca breadboard ve jumper kablo gerekir. SW buton, M motor demek.',ideaDone:'“{n}” projelerine eklendi',ideaBack:'Tüm fikirler',lv1:'Kolay',lv2:'Orta',lv3:'Zor',orPart:'veya',
+catT:'Parça kataloğu',catS:'Katalog',catIn:'Elinde olanları + ile seç, kaç tane olduğunu yaz. Ad, kategori ve açıklama kendiliğinden dolar.',catPh:'Ara: ESP32, sıcaklık, 10k…',catGo:'{n} parçayı ekle',catGo_1:'1 parçayı ekle',catNone:'Katalogda yok',catNoneD:'Adını yazarak yine de ekleyebilirsin.',catDone:'{n} parça stoğa eklendi',catDone_1:'1 parça stoğa eklendi',catPick:'Katalogdan seç',catAdd:'{n} ekle',catLess:'Bir azalt: {n}',catMore:'Bir artır: {n}',
 pinsL:'Bacaklar',pinsDip:'Üstten görünüş, çentik yukarıda.',pinsTo92:'Yazılı düz yüzü sana bakıyor, bacaklar aşağıda.',pinsTo:'Yazılı yüzü sana bakıyor, bacaklar aşağıda.',pinsNote:'Üreticiler bazen sırayı değiştirir; güç vermeden önce datasheet\'e bak.',pinsTwo:'Bu parça iki farklı sırayla satılıyor (E-B-C ve C-B-E). Önce multimetreyle ölç.',app:'Komponent Depo',tagline:'Parçalarını say, bul, eksikleri gör',skip:'İçeriğe geç',parts:'Parçalar',projects:'Projeler',shop:'Alınacaklar',newPart:'Yeni parça',newProject:'Yeni proje',
 cmdPh:'Ara veya komut çalıştır…',searchPh:'Parça, kategori, konum veya not ara…',sortBy:'Sırala',view:'Görünüm',status:'Durum',
 allStock:'Tüm stoklar',st_ok:'Yeterli',st_low:'Az stok',st_out:'Tükendi',favs:'Favoriler',
@@ -856,7 +883,8 @@ shortcuts:'Kısayollar',kSearch:'ara',kCmd:'komutlar',kNew:'yeni',kEsc:'kapat',k
 demoProj:'Engelden kaçan robot',demoProjNote:'Arduino iki motoru sürer; ultrasonik sensör duvara çarpmadan durdurur.',
 c_cap:'Kapasitör',c_res:'Direnç',c_tr:'Transistör',c_ic:'Entegre (IC)',c_led:'LED / Ekran',c_sen:'Sensör',c_mod:'Modül / Kart',c_cab:'Kablo / Konnektör',c_pwr:'Güç',c_mot:'Motor / Röle',c_tool:'Alet / Ekipman',c_oth:'Diğer',
 d1:'ATmega328P tabanlı geliştirme kartı. 14 dijital I/O, 6 analog giriş, USB ile programlama.',d2:'WiFi + Bluetooth destekli çift çekirdekli mikrodenetleyici.',d3:'1/4W karbon film, %5 tolerans. Pull-up / pull-down için.',d4:'Dijital sıcaklık (-40~80°C) ve nem (%0-100) sensörü.',d5:'Standart 5mm kırmızı LED, 20mA.',d6:'Mesafe ölçer, 2–400 cm, 5V.',l1:'Raf 1',l2:'Çekmece A',l3:'Kutu 3',l4:'Çekmece B'},
-de:{catT:'Teilekatalog',catS:'Katalog',catIn:'Wähle mit +, was du hast, und gib die Menge an. Name, Kategorie und Beschreibung werden ausgefüllt.',catPh:'Suche: ESP32, Temperatur, 10k…',catGo:'{n} Teile hinzufügen',catGo_1:'1 Teil hinzufügen',catNone:'Nicht im Katalog',catNoneD:'Du kannst es trotzdem über den Namen hinzufügen.',catDone:'{n} Teile zum Bestand hinzugefügt',catDone_1:'1 Teil zum Bestand hinzugefügt',catPick:'Aus dem Katalog wählen',catAdd:'{n} hinzufügen',catLess:'Eins weniger: {n}',catMore:'Eins mehr: {n}',
+de:{ideaT:'Projektideen',ideaIn:'Sortiert nach deinem Bestand: Was du sofort bauen kannst, steht oben.',ideaNow:'Mit deinen Teilen kannst du {n} Projekte bauen',ideaNow_1:'Mit deinen Teilen kannst du 1 Projekt bauen',ideaNone:'Sieh, was du mit deinen Teilen bauen kannst',ideaOnly:'Nur was ich jetzt bauen kann',ideaZero:'Noch ist nichts vollständig. Schalte den Filter aus, um die nächsten zu sehen.',ideaReady:'Kann gebaut werden',ideaMiss:'{n} Teile fehlen',ideaMiss_1:'1 Teil fehlt',ideaGo:'Dieses Projekt starten',ideaWire:'Verdrahtung',ideaCopy:'Verdrahtung kopieren',ideaNote:'Du brauchst außerdem eine Steckplatine und Steckbrücken. SW ist ein Taster, M ein Motor.',ideaDone:'„{n}“ ist in deinen Projekten',ideaBack:'Alle Ideen',lv1:'Leicht',lv2:'Mittel',lv3:'Schwer',orPart:'oder',
+catT:'Teilekatalog',catS:'Katalog',catIn:'Wähle mit +, was du hast, und gib die Menge an. Name, Kategorie und Beschreibung werden ausgefüllt.',catPh:'Suche: ESP32, Temperatur, 10k…',catGo:'{n} Teile hinzufügen',catGo_1:'1 Teil hinzufügen',catNone:'Nicht im Katalog',catNoneD:'Du kannst es trotzdem über den Namen hinzufügen.',catDone:'{n} Teile zum Bestand hinzugefügt',catDone_1:'1 Teil zum Bestand hinzugefügt',catPick:'Aus dem Katalog wählen',catAdd:'{n} hinzufügen',catLess:'Eins weniger: {n}',catMore:'Eins mehr: {n}',
 pinsL:'Anschlüsse',pinsDip:'Von oben gesehen, Kerbe oben.',pinsTo92:'Flache, bedruckte Seite zu dir, Beine nach unten.',pinsTo:'Bedruckte Seite zu dir, Beine nach unten.',pinsNote:'Hersteller ändern manchmal die Reihenfolge. Sieh vor dem Einschalten im Datenblatt nach.',pinsTwo:'Dieses Teil gibt es mit zwei Reihenfolgen (E-B-C und C-B-E). Miss es zuerst mit einem Multimeter.',app:'Bauteil-Lager',tagline:'Teile zählen, finden und nachkaufen',skip:'Zum Inhalt springen',parts:'Teile',projects:'Projekte',shop:'Einkaufsliste',newPart:'Neues Teil',newProject:'Neues Projekt',
 cmdPh:'Suchen oder Befehl ausführen…',searchPh:'Teile, Kategorien, Orte, Notizen suchen…',sortBy:'Sortieren',view:'Ansicht',status:'Status',
 allStock:'Alle Bestände',st_ok:'Vorrätig',st_low:'Knapp',st_out:'Leer',favs:'Favoriten',
@@ -2171,8 +2199,9 @@ function pInfo(p){
 }
 function cellsHTML(st,boot){return `<div class="cells${boot&&!RM()?' boot':''}" aria-hidden="true">${st.map((s,k)=>`<i class="${s}" style="--k:${k}"></i>`).join('')}</div>`}
 function pSummary(I){return I.rows.length?(I.can?`<b class="okc">${t('canBuild',{n:I.can})}</b>`:`<b class="outc">${t('cantBuild',{n:I.short},I.short)}</b>`):''}
+function ideaBar(){const n=recipeList().filter(I=>!I.miss).length;$('ideaBar').innerHTML=`<button class="ideabar" onclick="openIdeas()">${ic('sparkle')}<span>${n?t('ideaNow',{n},n):t('ideaNone')}</span>${ic('arrow')}</button>`}
 function renderProjects(){
-  counts();const g=$('pgrid');
+  counts();ideaBar();const g=$('pgrid');
   if(!projects.length){g.innerHTML=`<div class="empty">${ILL_PROJ}<h3>${t('projEmpty')}</h3><p>${t('projEmptyD')}</p><div class="btns"><button class="btn pri" onclick="newProject()">${ic('plus')}${t('newProject')}</button></div></div>`;return}
   g.innerHTML=projects.slice().sort((a,b)=>b.upd-a.upd).map((p,k)=>{const I=pInfo(p);
     return `<button class="pcard" style="--i:${k}" onclick="openProject(${p.id})"><div class="pt"><h2>${esc(p.name)}</h2><span>${t('partsN',{n:I.rows.length},I.rows.length)}</span></div>
@@ -2516,8 +2545,8 @@ function applyCatalog(){
 }
 
 /* ===================== Proje fikirleri =====================
-   Small builds for the "what can I make" list. Parts are catalogue names ("A/B" means either one), wiring is pin to pin
-   and the same in every language: SW is a push button, M a motor, + and − the legs of the part. */
+   Small builds for the "what can I make" list. Parts are catalogue names ("A/B" means either one), wiring is pin to pin:
+   SW is a push button, M a motor, + and − the legs of the part. WIREW translates the few words in it. */
 const UNO='Arduino Uno R3/Arduino Nano/Arduino Uno R4 WiFi';
 const RECIPES=[
 {id:'blink',lv:1,n:['Blinking LED','Yanıp sönen LED','Blinkende LED'],d:['The first step: an LED that turns on and off by itself.','İlk adım: kendi kendine yanıp sönen bir LED.','Der erste Schritt: eine LED, die von selbst an- und ausgeht.'],
@@ -2569,6 +2598,9 @@ const RECIPES=[
 {id:'flash555',lv:2,n:['Blinker without a microcontroller','Mikrodenetleyicisiz flaşör','Blinker ohne Mikrocontroller'],d:['A 555 chip blinks the LED about 1.5 times a second. No code.','555 entegresi LED\'i saniyede yaklaşık 1,5 kez yakar. Kod yok.','Ein 555-Chip blinkt etwa 1,5-mal pro Sekunde. Ganz ohne Code.'],
  p:{'NE555':1,'1k resistor':1,'47k resistor':1,'10µF capacitor':1,'330Ω resistor/470Ω resistor':1,'Red LED 5mm/Green LED 5mm/Yellow LED 5mm/Blue LED 5mm/White LED 5mm':1,'9V battery':1},w:'9V + → 555 pin 8, pin 4|9V − → 555 pin 1|9V + → 1k → 555 pin 7|555 pin 7 → 47k → 555 pin 6|555 pin 6 → 555 pin 2|555 pin 2 → 10µF +|10µF − → GND|555 pin 3 → 330Ω → LED +|LED − → GND'}
 ].map(r=>({...r,parts:Object.entries(r.p).map(([k,qty])=>({any:k.split('/').map(n=>CATALOG.find(c=>c.names[0]===n)),qty})),wires:r.w.split('|')}));
+const WIREW={'soil sensor':['toprak sensörü','Bodensensor'],relay:['röle','Relais'],pump:['pompa','Pumpe'],keypad:['tuş takımı','Tastenfeld'],'servo signal':['servo sinyal','Servo Signal'],servo:['servo','Servo'],buzzer:['buzzer','Summer'],fan:['fan','Lüfter'],adapter:['adaptör','Netzteil'],strip:['şerit','Streifen'],sensor:['sensör','Sensor'],left:['sol','links'],right:['sağ','rechts'],red:['kırmızı','rote'],yellow:['sarı','gelbe'],green:['yeşil','grüne'],pin:['bacak','Pin']};
+const wireRe=new RegExp('\\b('+Object.keys(WIREW).join('|')+')\\b','g');
+const rWires=r=>LI()?r.wires.map(w=>w.replace(wireRe,x=>WIREW[x][LI()-1])):r.wires;
 const rName=r=>r.n[LI()],rDesc=r=>r.d[LI()];
 /** What the vault says about a recipe: the part used for each line, and how many lines are covered.
     One drawer can serve several lines, so its stock is shared between them. */
@@ -2584,6 +2616,50 @@ function recipeInfo(r){
 }
 /** Closest to done first: nothing missing, then the fewest missing parts, then the easier build. */
 function recipeList(){return RECIPES.map(recipeInfo).sort((a,b)=>a.miss-b.miss||b.ok-a.ok||a.r.lv-b.r.lv)}
+
+let IDEA_ONLY=false;
+const lvTag=l=>`<span class="lv l${l}"><i></i><i></i><i></i>${t('lv'+l)}</span>`;
+const ideaState=I=>I.miss?`<b class="outc">${t('ideaMiss',{n:I.miss},I.miss)}</b>`:`<b class="okc">${t('ideaReady')}</b>`;
+function openIdeas(){
+  const all=recipeList(),L=IDEA_ONLY?all.filter(I=>!I.miss):all,y=SH.kind==='ideas'&&$('shBody')?$('shBody').scrollTop:0;
+  showSheet({kind:'ideas',wide:true,title:`${ic('sparkle')}<span>${t('ideaT')}</span>`,
+   body:`<p class="muted">${t('ideaIn')}</p><label class="ckl"><input type="checkbox" id="ideaOnly"${IDEA_ONLY?' checked':''} onchange="IDEA_ONLY=this.checked;openIdeas();$('ideaOnly').focus()">${t('ideaOnly')}</label>
+   ${L.length?`<div class="ideas">${L.map(ideaCard).join('')}</div>`:`<div class="bom-empty">${t('ideaZero')}</div>`}`});
+  $('shBody').scrollTop=y;
+}
+function ideaCard(I){return `<button class="pcard idea" onclick="openIdea('${I.r.id}')"><div class="pt"><h2>${esc(rName(I.r))}</h2>${lvTag(I.r.lv)}</div><p>${esc(rDesc(I.r))}</p>${cellsHTML(I.rows.map(x=>x.s))}<div class="pmeta"><span>${t('inStockOf',{a:I.ok,b:I.rows.length},I.rows.length)}</span>${ideaState(I)}</div></button>`}
+function openIdea(id){
+  const r=RECIPES.find(x=>x.id===id);if(!r)return;const I=recipeInfo(r);
+  showSheet({kind:'idea',id,wide:true,title:`${ic('sparkle')}<span>${esc(rName(r))}</span>`,
+   body:`<p class="ideaD">${esc(rDesc(r))}</p><div class="ideaM">${lvTag(r.lv)}${ideaState(I)}</div>
+   <div class="sec">${ic('layers')}${t('projParts')}</div>
+   <div class="bom idb">${I.rows.map(x=>`<div class="bom-row">${x.it?thumb(x.it):`<span class="ph mini" style="--c:${ci(x.c.cat)[1]}">${ic(ci(x.c.cat)[0],'ci')}</span>`}<div class="bn"><b>${esc(x.it?x.it.name:catName(x.c))}</b><small>${x.it?esc(x.it.loc||cn(x.it.cat)):x.any.length>1?`${t('orPart')} ${esc(x.any.slice(1).map(catName).join(', '))}`:esc(catDesc(x.c))}</small></div><span class="need">×${num(x.qty)}</span><span class="have"><i class="led ${x.s}"></i><span class="sr">${t('st_'+x.s)}:</span> ${num(x.have)}</span></div>`).join('')}</div>
+   <p class="muted" style="margin-top:8px">${t('ideaNote')}</p>
+   <div class="sec">${ic('link')}${t('ideaWire')}</div>
+   <ul class="wires">${rWires(r).map(w=>`<li>${w.split(' → ').map(esc).join('<i aria-hidden="true">→</i><span class="sr"> → </span>')}</li>`).join('')}</ul>
+   ${r.t?`<div class="tipb">${ic('alert')}<span>${esc(r.t[LI()])}</span></div>`:''}`,
+   foot:`<button class="btn ghost" onclick="openIdeas()" title="${t('ideaBack')}">${ic('list')}<span class="bl">${t('ideaBack')}</span></button><span class="sp"></span><button class="btn" onclick="copyWires('${id}')" title="${t('ideaCopy')}">${ic('copy')}<span class="bl">${t('ideaCopy')}</span></button><button class="btn pri" onclick="startIdea('${id}')">${ic('plus')}${t('ideaGo')}</button>`});
+}
+function copyWires(id){const txt=rWires(RECIPES.find(x=>x.id===id)).join('\n');(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast(t('copied')),()=>prompt('',txt))}
+/** Makes a project out of [vault part or catalogue entry, quantity] pairs. Parts that are not in the vault
+    join it with 0 in stock, so the shopping list picks them up. Undo removes both again. */
+function createProject(name,note,list){
+  const now=Date.now(),need=new Map(),fresh=[];let id=Math.max(now,...items.map(i=>i.id+1));
+  for(const[x,qty]of list){
+    let it=x.names?catOwned(x):x;
+    if(!it){it=catItem(x,id++,0);items.push(it);fresh.push(it.id)}
+    need.set(it.id,(need.get(it.id)||0)+qty);
+  }
+  const p=migProj({id:Math.max(now,...projects.map(x=>x.id+1)),name,note,parts:[...need].map(([id,qty])=>({id,qty})),upd:now},0);
+  if(fresh.length&&!save())return;
+  projects.push(p);saveProj();askPersist();render();setTab('projects');openProject(p.id);
+  toast(t('ideaDone',{n:p.name}),t('undo'),()=>{projects=projects.filter(x=>x.id!==p.id);items=items.filter(i=>!fresh.includes(i.id)||i.qty>0);save();saveProj();closeSheet();render();renderProjects();toast(t('restored'))});
+  if(fresh.length)autoFill();
+}
+function startIdea(id){
+  const r=RECIPES.find(x=>x.id===id),I=recipeInfo(r);
+  createProject(rName(r),[rDesc(r),`${t('ideaWire')}:\n${rWires(r).join('\n')}`,r.t?.[LI()]].filter(Boolean).join('\n\n'),I.rows.map(x=>[x.it||x.c,x.qty]));
+}
 
 /* ===================== Projeye liste yapıştırma =====================
    Lists as people write them ("3x 10k resistor", "- Servo: 2 adet") and as KiCad, EasyEDA and JLCPCB export them. */
@@ -2725,6 +2801,7 @@ function palCommands(){
     {ic:'qr',l:t('scanT'),run:openScan},
     {ic:'pin',l:t('locs'),run:openLocs},
     {ic:'folder',l:t('newProject'),run:newProject},
+    {ic:'sparkle',l:t('ideaT'),run:openIdeas},
     {ic:'cart',l:t('shop'),run:shopList},
     {ic:'bolt',l:t('calcT'),run:()=>openCalc()},
     {ic:'download',l:t('orderT'),run:()=>openOrder()},

@@ -2450,9 +2450,10 @@ const LI=()=>({en:0,tr:1,de:2})[lang]||0;
 const catName=c=>c.names[LI()]||c.names[0];
 const catDesc=c=>[CTYPE[c.type][LI()],c.spec].filter(Boolean).join(' · ');
 /** The vault part a catalogue entry stands for, whatever language it was added in. A part that is
-    itself another entry (Pico W for Pico) is not taken. */
-function catOwned(c){
+    itself another entry (Pico W for Pico) is not taken. An LED without a colour in its name only counts when any colour will do. */
+function catOwned(c,anyColor){
   for(const n of c.names){const i=findPart('',n);if(i)return i}
+  if(c.type==='led')return items.filter(i=>{const w=wordsOf(i.name);return w.some(x=>/^leds?$/.test(x))&&!/rgb|ws28|neopixel|strip|streifen|serit|matri/.test(w.join(' '))&&(anyColor||c.names.some(x=>w.includes(wordsOf(x)[0])))}).sort((a,b)=>b.qty-a.qty)[0]||null;
   for(const n of c.names){const i=bomMatch({name:n,cat:'',qty:1});if(i&&(CAT_BY[nameKey(i.name)]??c)===c)return i}
   return null;
 }
@@ -2513,6 +2514,76 @@ function applyCatalog(){
   toast(t('catDone',{n:num(n)},n),t('undo'),()=>{items=JSON.parse(bak);save();render(true);toast(t('restored'))});
   autoFill();
 }
+
+/* ===================== Proje fikirleri =====================
+   Small builds for the "what can I make" list. Parts are catalogue names ("A/B" means either one), wiring is pin to pin
+   and the same in every language: SW is a push button, M a motor, + and − the legs of the part. */
+const UNO='Arduino Uno R3/Arduino Nano/Arduino Uno R4 WiFi';
+const RECIPES=[
+{id:'blink',lv:1,n:['Blinking LED','Yanıp sönen LED','Blinkende LED'],d:['The first step: an LED that turns on and off by itself.','İlk adım: kendi kendine yanıp sönen bir LED.','Der erste Schritt: eine LED, die von selbst an- und ausgeht.'],
+ p:{[UNO]:1,'Red LED 5mm/Green LED 5mm/Yellow LED 5mm/Blue LED 5mm/White LED 5mm':1,'220Ω resistor/330Ω resistor/470Ω resistor':1},w:'D13 → 220Ω → LED +|LED − → GND'},
+{id:'traffic',lv:1,n:['Traffic light','Trafik ışığı','Ampel'],d:['Red, yellow and green take turns like at a real crossing.','Kırmızı, sarı ve yeşil gerçek bir kavşaktaki gibi sırayla yanar.','Rot, Gelb und Grün wechseln sich ab wie an einer echten Kreuzung.'],
+ p:{[UNO]:1,'Red LED 5mm':1,'Yellow LED 5mm':1,'Green LED 5mm':1,'220Ω resistor/330Ω resistor/470Ω resistor':3},w:'D10 → 220Ω → red LED +|D9 → 220Ω → yellow LED +|D8 → 220Ω → green LED +|LED − → GND'},
+{id:'night',lv:1,n:['Automatic night light','Otomatik gece lambası','Automatisches Nachtlicht'],d:['The LED turns on when the room gets dark.','Oda kararınca LED kendiliğinden yanar.','Die LED geht an, wenn es im Raum dunkel wird.'],
+ p:{[UNO]:1,'LDR':1,'10k resistor':1,'White LED 5mm/Yellow LED 5mm/Red LED 5mm':1,'220Ω resistor/330Ω resistor/470Ω resistor':1},w:'5V → LDR → A0|A0 → 10k → GND|D9 → 220Ω → LED +|LED − → GND'},
+{id:'parking',lv:1,n:['Parking sensor','Park sensörü','Einparkhilfe'],d:['Beeps faster as something gets closer, like in a car.','Bir şey yaklaştıkça arabadaki gibi daha sık öter.','Piept schneller, je näher etwas kommt, wie im Auto.'],
+ p:{[UNO]:1,'HC-SR04':1,'Active buzzer':1},w:'HC-SR04 VCC → 5V|HC-SR04 GND → GND|HC-SR04 TRIG → D9|HC-SR04 ECHO → D10|D8 → buzzer +|buzzer − → GND'},
+{id:'knob',lv:1,n:['Servo with a knob','Düğmeyle dönen servo','Servo mit Drehknopf'],d:['Turn the knob and the servo arm follows your hand.','Düğmeyi çevir, servo kolu elini takip etsin.','Dreh am Knopf und der Servoarm folgt deiner Hand.'],
+ p:{[UNO]:1,'10k potentiometer':1,'SG90 servo/MG996R servo':1},w:'10k pot 1 → 5V|10k pot 2 → A0|10k pot 3 → GND|servo signal → D9|servo + → 5V|servo − → GND',t:['An MG996R needs its own 5 V supply. Connect its ground to the Arduino.','MG996R için ayrı 5 V kaynak gerekir. Toprağını Arduino ile birleştir.','Ein MG996R braucht eine eigene 5-V-Versorgung. Verbinde deren Masse mit dem Arduino.']},
+{id:'reaction',lv:1,n:['Reaction game for two','İki kişilik refleks oyunu','Reaktionsspiel für zwei'],d:['The LED lights up at a random moment. Who presses first wins.','LED rastgele bir anda yanar. Önce basan kazanır.','Die LED leuchtet zu einem zufälligen Zeitpunkt. Wer zuerst drückt, gewinnt.'],
+ p:{[UNO]:1,'Push button':2,'Red LED 5mm/Green LED 5mm/Yellow LED 5mm/Blue LED 5mm/White LED 5mm':1,'220Ω resistor/330Ω resistor/470Ω resistor':1},w:'D2 → SW1 → GND|D3 → SW2 → GND|D13 → 220Ω → LED +|LED − → GND',t:['Use INPUT_PULLUP for the buttons, then they need no resistor.','Butonlar için INPUT_PULLUP kullan, o zaman direnç gerekmez.','Nutze INPUT_PULLUP für die Taster, dann brauchen sie keinen Widerstand.']},
+{id:'dice',lv:2,n:['Electronic dice','Elektronik zar','Elektronischer Würfel'],d:['Seven LEDs show the dots of a dice when you press the button.','Butona basınca yedi LED zarın noktalarını gösterir.','Sieben LEDs zeigen auf Knopfdruck die Augen eines Würfels.'],
+ p:{[UNO]:1,'Red LED 5mm/Green LED 5mm/Blue LED 5mm/White LED 5mm/Yellow LED 5mm':7,'220Ω resistor/330Ω resistor/470Ω resistor':7,'Push button':1},w:'D2…D8 → 220Ω → LED1…LED7 +|LED − → GND|D9 → SW1 → GND'},
+{id:'thermo',lv:1,n:['Room thermometer','Oda termometresi','Raumthermometer'],d:['Shows temperature and humidity on a text display.','Sıcaklığı ve nemi yazı ekranında gösterir.','Zeigt Temperatur und Luftfeuchte auf einem Textdisplay.'],
+ p:{[UNO]:1,'DHT22/DHT11':1,'LCD 16x2 I2C/LCD 20x4 I2C':1,'10k resistor':1},w:'DHT VCC → 5V|DHT DATA → D2|DHT DATA → 10k → 5V|DHT GND → GND|LCD VCC → 5V|LCD GND → GND|LCD SDA → A4|LCD SCL → A5',t:['A DHT on a small board already has the 10k resistor.','Küçük kart üzerindeki DHT modüllerinde 10k direnç zaten vardır.','Ein DHT auf einer kleinen Platine hat den 10k-Widerstand schon.']},
+{id:'ruler',lv:2,n:['Digital ruler','Dijital metre','Digitales Maßband'],d:['Point it at a wall and read the distance on a small screen.','Duvara doğrult, mesafeyi küçük ekrandan oku.','Auf eine Wand richten und den Abstand ablesen.'],
+ p:{[UNO]:1,'HC-SR04':1,'OLED 0.96 SSD1306':1},w:'HC-SR04 VCC → 5V|HC-SR04 GND → GND|HC-SR04 TRIG → D9|HC-SR04 ECHO → D10|OLED VCC → 5V|OLED GND → GND|OLED SDA → A4|OLED SCL → A5'},
+{id:'level',lv:2,n:['Digital spirit level','Dijital su terazisi','Digitale Wasserwaage'],d:['Measures the tilt and shows the angle in degrees.','Eğimi ölçer, açıyı derece olarak gösterir.','Misst die Neigung und zeigt den Winkel in Grad.'],
+ p:{[UNO]:1,'MPU-6050':1,'OLED 0.96 SSD1306/LCD 16x2 I2C':1},w:'MPU-6050 VCC → 5V|MPU-6050 GND → GND|MPU-6050 SDA → A4|MPU-6050 SCL → A5|OLED VCC → 5V|OLED GND → GND|OLED SDA → A4|OLED SCL → A5',t:['Both share the same two I²C wires.','İkisi de aynı iki I²C hattını paylaşır.','Beide teilen sich dieselben zwei I²C-Leitungen.']},
+{id:'clock',lv:2,n:['Desk clock','Masa saati','Tischuhr'],d:['Keeps the right time even when it was unplugged.','Fişi çekilse bile saati doğru tutar.','Behält die richtige Zeit, auch wenn sie ausgesteckt war.'],
+ p:{[UNO]:1,'DS3231 RTC':1,'OLED 0.96 SSD1306/LCD 16x2 I2C':1},w:'DS3231 VCC → 5V|DS3231 GND → GND|DS3231 SDA → A4|DS3231 SCL → A5|OLED VCC → 5V|OLED GND → GND|OLED SDA → A4|OLED SCL → A5',t:['Needs a coin cell on the clock module. Many cheap modules try to charge it, so use a rechargeable LIR2032 there.','Saat modülüne düğme pil gerekir. Birçok ucuz modül pili şarj etmeye çalışır; bunlarda şarjlı LIR2032 kullan.','Das Uhrmodul braucht eine Knopfzelle. Viele günstige Module laden sie, nimm dort eine aufladbare LIR2032.']},
+{id:'alarm',lv:1,n:['Motion alarm','Hareket alarmı','Bewegungsalarm'],d:['Sounds when somebody walks into the room.','Odaya biri girince öter.','Schlägt an, wenn jemand den Raum betritt.'],
+ p:{[UNO]:1,'HC-SR501 PIR':1,'Active buzzer':1},w:'PIR VCC → 5V|PIR GND → GND|PIR OUT → D2|D8 → buzzer +|buzzer − → GND',t:['Give the sensor about a minute to settle after power-on.','Güç verince sensörün oturması için yaklaşık bir dakika bekle.','Gib dem Sensor nach dem Einschalten etwa eine Minute Zeit.']},
+{id:'simon',lv:2,n:['Memory game','Hafıza oyunu','Merkspiel'],d:['Repeat the growing sequence of lights and notes.','Giderek uzayan ışık ve nota dizisini tekrarla.','Wiederhole die immer längere Folge aus Licht und Tönen.'],
+ p:{[UNO]:1,'Red LED 5mm':1,'Green LED 5mm':1,'Yellow LED 5mm':1,'Blue LED 5mm/White LED 5mm':1,'220Ω resistor/330Ω resistor/470Ω resistor':4,'Push button':4,'Passive buzzer':1},w:'D2…D5 → SW1…SW4 → GND|D8…D11 → 220Ω → LED1…LED4 +|LED − → GND|D6 → buzzer +|buzzer − → GND'},
+{id:'bin',lv:2,n:['Bin that opens by itself','Kendiliğinden açılan çöp kutusu','Mülleimer, der sich selbst öffnet'],d:['Hold your hand over it and the lid lifts.','Elini üstüne tut, kapak açılsın.','Halte die Hand darüber und der Deckel geht auf.'],
+ p:{[UNO]:1,'HC-SR04':1,'SG90 servo/MG996R servo':1},w:'HC-SR04 VCC → 5V|HC-SR04 GND → GND|HC-SR04 TRIG → D9|HC-SR04 ECHO → D10|servo signal → D6|servo + → 5V|servo − → GND'},
+{id:'plant',lv:2,n:['Plant that waters itself','Kendini sulayan saksı','Pflanze, die sich selbst gießt'],d:['Measures the soil and runs a small pump when it is dry.','Toprağı ölçer, kuruyunca küçük pompayı çalıştırır.','Misst die Erde und startet eine kleine Pumpe, wenn sie trocken ist.'],
+ p:{[UNO]:1,'Soil moisture sensor':1,'Relay module 5V':1,'Mini water pump':1,'4xAA battery holder':1},w:'soil sensor VCC → 5V|soil sensor GND → GND|soil sensor AO → A0|relay VCC → 5V|relay GND → GND|relay IN → D7|4xAA + → relay COM|relay NO → pump +|pump − → 4xAA −',t:['Keep the electronics above the water, so a leak cannot reach them.','Elektronik kısmı sudan yukarıda tut, sızıntı ona ulaşmasın.','Platziere die Elektronik über dem Wasser, damit ein Leck sie nicht erreicht.']},
+{id:'fan',lv:2,n:['Fan that follows the heat','Sıcaklığa göre çalışan fan','Lüfter nach Temperatur'],d:['Turns faster the warmer it gets.','Hava ısındıkça daha hızlı döner.','Dreht schneller, je wärmer es wird.'],
+ p:{[UNO]:1,'DS18B20':1,'4.7k resistor':1,'2N2222':1,'1k resistor':1,'1N4007':1,'5V fan':1},w:'DS18B20 VDD → 5V|DS18B20 GND → GND|DS18B20 DQ → D2|DS18B20 DQ → 4.7k → 5V|D9 → 1k → 2N2222 B|2N2222 E → GND|2N2222 C → fan −|fan + → 5V|1N4007 A → fan −|1N4007 K → fan +',t:['Check the leg order of your 2N2222, it differs between makers.','2N2222\'nin bacak sırasını kontrol et, üreticiye göre değişir.','Prüfe die Beinfolge deines 2N2222, sie ist je nach Hersteller verschieden.']},
+{id:'rfid',lv:2,n:['Card lock','Kartlı kilit','Kartenschloss'],d:['Only your own card turns the lock.','Kilidi yalnızca senin kartın açar.','Nur deine eigene Karte öffnet das Schloss.'],
+ p:{[UNO]:1,'RC522 RFID':1,'SG90 servo':1},w:'RC522 3.3V → 3.3V|RC522 GND → GND|RC522 RST → D9|RC522 SDA → D10|RC522 MOSI → D11|RC522 MISO → D12|RC522 SCK → D13|servo signal → D6|servo + → 5V|servo − → GND',t:['The RC522 runs on 3.3 V. 5 V on its power pin breaks it.','RC522 3,3 V ile çalışır. Besleme bacağına 5 V verirsen bozulur.','Der RC522 läuft mit 3,3 V. 5 V am Versorgungspin zerstören ihn.']},
+{id:'safe',lv:3,n:['Safe with a code','Şifreli kasa','Tresor mit Code'],d:['Type the code, the display answers and the door opens.','Şifreyi yaz, ekran cevap versin, kapak açılsın.','Code eingeben, das Display antwortet und die Tür geht auf.'],
+ p:{[UNO]:1,'4x4 keypad':1,'LCD 16x2 I2C/LCD 20x4 I2C':1,'SG90 servo':1},w:'keypad R1…R4 → D9…D6|keypad C1…C4 → D5…D2|LCD VCC → 5V|LCD GND → GND|LCD SDA → A4|LCD SCL → A5|servo signal → D10|servo + → 5V|servo − → GND'},
+{id:'avoid',lv:2,n:['Obstacle-avoiding robot','Engelden kaçan robot','Hindernis-Roboter'],d:['Drives around and turns away before it hits a wall.','Kendi kendine gezer, duvara çarpmadan döner.','Fährt herum und dreht ab, bevor es gegen eine Wand stößt.'],
+ p:{[UNO]:1,'L298N':1,'TT gear motor':2,'HC-SR04':1,'18650 battery':2,'18650 holder 2S':1},w:'2S + → L298N 12V|2S − → L298N GND|L298N GND → GND|L298N 5V → Arduino 5V|ENA → D5|IN1 → D2|IN2 → D4|IN3 → D7|IN4 → D8|ENB → D6|OUT1, OUT2 → M1|OUT3, OUT4 → M2|HC-SR04 VCC → 5V|HC-SR04 GND → GND|HC-SR04 TRIG → D9|HC-SR04 ECHO → D10',t:['Unplug USB before you connect the battery. Use 18650 cells with a protection circuit and never short them.','Pili bağlamadan önce USB\'yi çıkar. Korumalı 18650 kullan, uçlarını asla kısa devre yapma.','Zieh USB ab, bevor du den Akku anschließt. Nimm geschützte 18650-Zellen und schließe sie nie kurz.']},
+{id:'line',lv:2,n:['Line-following robot','Çizgi izleyen robot','Linienfolger-Roboter'],d:['Follows a black line on a white floor.','Beyaz zemindeki siyah çizgiyi izler.','Folgt einer schwarzen Linie auf weißem Boden.'],
+ p:{[UNO]:1,'L298N':1,'TT gear motor':2,'TCRT5000 line sensor/IR obstacle sensor':2,'18650 battery':2,'18650 holder 2S':1},w:'2S + → L298N 12V|2S − → L298N GND|L298N GND → GND|L298N 5V → Arduino 5V|ENA → D5|IN1 → D2|IN2 → D4|IN3 → D7|IN4 → D8|ENB → D6|OUT1, OUT2 → M1|OUT3, OUT4 → M2|sensor VCC → 5V|sensor GND → GND|left DO → D11|right DO → D12',t:['Unplug USB before you connect the battery. Use 18650 cells with a protection circuit and never short them.','Pili bağlamadan önce USB\'yi çıkar. Korumalı 18650 kullan, uçlarını asla kısa devre yapma.','Zieh USB ab, bevor du den Akku anschließt. Nimm geschützte 18650-Zellen und schließe sie nie kurz.']},
+{id:'btcar',lv:3,n:['Car driven from your phone','Telefondan sürülen araba','Auto, per Handy gesteuert'],d:['Steer it over Bluetooth with an Android terminal app.','Android\'deki bir Bluetooth terminal uygulamasıyla sür.','Steuere es per Bluetooth mit einer Terminal-App für Android.'],
+ p:{[UNO]:1,'L298N':1,'TT gear motor':2,'HC-05':1,'1k resistor':1,'2.2k resistor':1,'18650 battery':2,'18650 holder 2S':1},w:'2S + → L298N 12V|2S − → L298N GND|L298N GND → GND|L298N 5V → Arduino 5V|ENA → D5|IN1 → D2|IN2 → D4|IN3 → D7|IN4 → D8|ENB → D6|OUT1, OUT2 → M1|OUT3, OUT4 → M2|HC-05 VCC → 5V|HC-05 GND → GND|HC-05 TXD → D10|D11 → 1k → HC-05 RXD|HC-05 RXD → 2.2k → GND',t:['The two resistors lower the Arduino\'s 5 V for the HC-05. iPhones cannot talk to an HC-05.','İki direnç, Arduino\'nun 5 V sinyalini HC-05 için düşürür. iPhone HC-05 ile konuşamaz.','Die zwei Widerstände senken die 5 V des Arduino für das HC-05. iPhones können nicht mit dem HC-05 sprechen.']},
+{id:'weather',lv:2,n:['Wi-Fi weather station','Wi-Fi hava istasyonu','WLAN-Wetterstation'],d:['Shows the weather in your room on a screen and on a web page.','Odanın havasını ekranda ve bir web sayfasında gösterir.','Zeigt das Raumklima auf einem Display und einer Webseite.'],
+ p:{'ESP32 DevKit V1':1,'BME280':1,'OLED 0.96 SSD1306':1},w:'BME280 VIN → 3.3V|BME280 GND → GND|BME280 SDA → GPIO21|BME280 SCL → GPIO22|OLED VCC → 3.3V|OLED GND → GND|OLED SDA → GPIO21|OLED SCL → GPIO22'},
+{id:'lamp',lv:2,n:['Light strip from your phone','Telefondan kontrol edilen LED şerit','LED-Streifen per Handy'],d:['Pick the colour from a web page on your home Wi-Fi.','Rengi evdeki Wi-Fi üzerinden bir web sayfasından seç.','Wähle die Farbe auf einer Webseite im Heim-WLAN.'],
+ p:{'ESP32 DevKit V1':1,'WS2812B LED strip':1,'330Ω resistor/220Ω resistor/470Ω resistor':1,'1000µF capacitor':1,'5V power adapter':1},w:'5V adapter + → strip 5V|5V adapter − → strip GND|strip GND → ESP32 GND|GPIO5 → 330Ω → strip DIN|1000µF + → strip 5V|1000µF − → strip GND',t:['Each LED can draw up to 60 mA. Choose the adapter for the length of the strip.','Her LED 60 mA\'e kadar çekebilir. Adaptörü şeridin uzunluğuna göre seç.','Jede LED kann bis zu 60 mA ziehen. Wähle das Netzteil nach der Länge des Streifens.']},
+{id:'flash555',lv:2,n:['Blinker without a microcontroller','Mikrodenetleyicisiz flaşör','Blinker ohne Mikrocontroller'],d:['A 555 chip blinks the LED about 1.5 times a second. No code.','555 entegresi LED\'i saniyede yaklaşık 1,5 kez yakar. Kod yok.','Ein 555-Chip blinkt etwa 1,5-mal pro Sekunde. Ganz ohne Code.'],
+ p:{'NE555':1,'1k resistor':1,'47k resistor':1,'10µF capacitor':1,'330Ω resistor/470Ω resistor':1,'Red LED 5mm/Green LED 5mm/Yellow LED 5mm/Blue LED 5mm/White LED 5mm':1,'9V battery':1},w:'9V + → 555 pin 8, pin 4|9V − → 555 pin 1|9V + → 1k → 555 pin 7|555 pin 7 → 47k → 555 pin 6|555 pin 6 → 555 pin 2|555 pin 2 → 10µF +|10µF − → GND|555 pin 3 → 330Ω → LED +|LED − → GND'}
+].map(r=>({...r,parts:Object.entries(r.p).map(([k,qty])=>({any:k.split('/').map(n=>CATALOG.find(c=>c.names[0]===n)),qty})),wires:r.w.split('|')}));
+const rName=r=>r.n[LI()],rDesc=r=>r.d[LI()];
+/** What the vault says about a recipe: the part used for each line, and how many lines are covered.
+    One drawer can serve several lines, so its stock is shared between them. */
+function recipeInfo(r){
+  const used=new Map();
+  const rows=r.parts.map(({any,qty})=>{
+    const own=any.map(c=>catOwned(c,any.length>1)).filter(Boolean),left=i=>i.qty-(used.get(i.id)||0);
+    const it=own.find(i=>left(i)>=qty)||own.sort((a,b)=>left(b)-left(a))[0]||null,have=it?Math.max(0,left(it)):0;
+    if(it)used.set(it.id,(used.get(it.id)||0)+qty);
+    return{c:any[0],any,qty,it,have,s:have>=qty?'ok':have>0?'low':'out'}});
+  const ok=rows.filter(x=>x.s==='ok').length;
+  return{r,rows,ok,miss:rows.length-ok};
+}
+/** Closest to done first: nothing missing, then the fewest missing parts, then the easier build. */
+function recipeList(){return RECIPES.map(recipeInfo).sort((a,b)=>a.miss-b.miss||b.ok-a.ok||a.r.lv-b.r.lv)}
 
 /* ===================== Projeye liste yapıştırma =====================
    Lists as people write them ("3x 10k resistor", "- Servo: 2 adet") and as KiCad, EasyEDA and JLCPCB export them. */
